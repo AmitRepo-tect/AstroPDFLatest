@@ -18,6 +18,7 @@ import com.sunastrix.astroganitlib.model.DateTimeBean;
 import com.sunastrix.astropdf.calculation.DashaCalculation;
 import com.sunastrix.astropdf.model.DasaBean;
 import com.sunastrix.astropdf.model.PageInfo;
+import com.sunastrix.astropdf.util.Constant;
 
 public class DashaPage extends BasePage {
 	DashaCalculation calculation;
@@ -61,10 +62,27 @@ public class DashaPage extends BasePage {
 	String dashaStartDate;
 	ArrayList<DasaBean> pratyantraDasaList;
 	ArrayList<DasaBean> anterDasaList;
+	float tableHeadingPlanet = 15f;
+	float tableHeadingTimeRange = 10f;
 
-	public DashaPage(DesktopHoroNew desktopHoro, BirthDetailBean birthDetailBean) {
-		calculation = new DashaCalculation(birthDetailBean, desktopHoro);
+	public DashaPage(DesktopHoroNew desktopHoro, BirthDetailBean birthDetailBean, Constant constant, String langCode) {
+		calculation = new DashaCalculation(birthDetailBean, desktopHoro, constant);
 		this.birthDetailBean = birthDetailBean;
+		this.constant = constant;
+		if (!langCode.equals("0")) {
+			headingFontSize = 18f;
+			subHeadingFontSize = 12f;
+			tableHeadingFontSize = 13f;
+			tableContentFontSize = 11f;
+			tableHeadingPlanet = 11f;
+			tableHeadingTimeRange = 10f;
+		} else {
+			headingFontSize = 26f;
+			subHeadingFontSize = 12f;
+			tableHeadingFontSize = 13f;
+			tableContentFontSize = 11f;
+
+		}
 	}
 
 	public PageInfo printAnterDasha(PDDocument document, PDType0Font poppinsRegularFont,
@@ -90,7 +108,7 @@ public class DashaPage extends BasePage {
 
 	public PageInfo drawVimAntarPage(PDDocument document, PDType0Font poppinsRegularFont,
 			PDType0Font krutiDevRegularFont) {
-		String pageHeading = "foa'kksÙkjh varj n'kk";
+		String pageHeading = constant.getVimshottariAntarDasha();
 		this.document = document;
 		this.poppinsRegularFont = poppinsRegularFont;
 		this.krutiDevRegularFont = krutiDevRegularFont;
@@ -103,7 +121,7 @@ public class DashaPage extends BasePage {
 			drawColorShape.initialize(pageHeight, pageWidth, document, cs);
 			drawPageBorder(document, pageDetail.getPage());
 			drawCornerImages();
-			drawHeader(pageWidth, pageHeight, krutiDevRegularFont, pageHeading);
+			drawHeader1(pageWidth, pageHeight, krutiDevRegularFont, pageHeading, headingFontSize);
 			// Draw Basic Details
 			float tableX = 39f;
 			float tableY = 710f;
@@ -138,7 +156,7 @@ public class DashaPage extends BasePage {
 
 	public PageInfo drawVimPratyntarPage(PDDocument document, PDType0Font poppinsRegularFont,
 			PDType0Font krutiDevRegularFont) {
-		String pageHeading = "foa'kksÙkjh çR;arj n'kk";
+		String pageHeading = constant.getVimshottariPratyantarDasha();
 		this.document = document;
 		this.poppinsRegularFont = poppinsRegularFont;
 		this.krutiDevRegularFont = krutiDevRegularFont;
@@ -151,7 +169,7 @@ public class DashaPage extends BasePage {
 			drawColorShape.initialize(pageHeight, pageWidth, document, cs);
 			drawPageBorder(document, pageDetail.getPage());
 			drawCornerImages();
-			drawHeader(pageWidth, pageHeight, krutiDevRegularFont, "foa'kksÙkjh çR;arj n'kk");
+			drawHeader1(pageWidth, pageHeight, krutiDevRegularFont, pageHeading,headingFontSize);
 			// Draw Basic Details
 			float tableX = 39f;
 			float tableY = 710f;
@@ -216,12 +234,12 @@ public class DashaPage extends BasePage {
 					timeRange = list.get(i * 3 + j - 1).getDasaTimeStr() + " - " + list.get(i * 3 + j).getDasaTimeStr();
 				}
 				String planetName = list.get(i * 3 + j).getPlanetName();
-				float textWidth = utility.getTextWidth(planetName, krutiDevRegularFont, 16);
+				float textWidth = utility.getTextWidth(planetName, krutiDevRegularFont, tableHeadingPlanet);
 
-				drawColorShape.drawText(tX + 5, tY, planetName, krutiDevRegularFont, 15,
+				drawColorShape.drawText(tX + 5, tY, planetName, krutiDevRegularFont, tableHeadingPlanet,
 						planetColors[list.get(i * 3 + j).getPlanetNo()]);
-				drawColorShape.drawText(tX + textWidth + 3, tY, "- " + timeRange, poppinsRegularFont, 10,
-						planetColors[list.get(i * 3 + j).getPlanetNo()]);
+				drawColorShape.drawText(tX + textWidth + 3, tY, " - " + timeRange, poppinsRegularFont,
+						tableHeadingTimeRange, planetColors[list.get(i * 3 + j).getPlanetNo()]);
 				tX = tX + tableWidth + 10f;
 			}
 			tX = 39f;
@@ -238,10 +256,11 @@ public class DashaPage extends BasePage {
 				float textWidth = utility.getTextWidth(anterDasaList.get(hCount).getPlanetSubPlaName(),
 						krutiDevRegularFont, 15);
 				drawColorShape.drawText(tX + (tableWidth - textWidth) / 2, tY + 6,
-						anterDasaList.get(hCount).getPlanetSubPlaName(), krutiDevRegularFont, 15, Color.BLACK);
-				textWidth = utility.getTextWidth(timeRange, poppinsRegularFont, 8);
-				drawColorShape.drawText(tX + (tableWidth - textWidth) / 2, tY - 6, timeRange, poppinsRegularFont, 8,
+						anterDasaList.get(hCount).getPlanetSubPlaName(), krutiDevRegularFont, tableHeadingPlanet,
 						Color.BLACK);
+				textWidth = utility.getTextWidth(timeRange, poppinsRegularFont, tableHeadingTimeRange);
+				drawColorShape.drawText(tX + (tableWidth - textWidth) / 2, tY - 6, timeRange, poppinsRegularFont,
+						tableHeadingTimeRange, Color.BLACK);
 
 				tX = tX + tableWidth + 10f;
 				hCount++;
@@ -260,13 +279,12 @@ public class DashaPage extends BasePage {
 		int selectedVimPlanet = 0;
 		for (int i = 0; i < 9; i++) {
 			ArrayList<DasaBean> innerlist = calculation.getAntaraDasaFormmattedData(i, selectedVimPlanet);
-			float ty = utility.getTextBaseline(poppinsRegularFont, vy - rowHeight, rowHeight, 13);
+			float ty = utility.getTextBaseline(poppinsRegularFont, vy - rowHeight, rowHeight, tableHeadingPlanet);
 			for (int j = 0; j < innerlist.size(); j++) {
-				drawColorShape.drawText(vx, ty, innerlist.get(j).getPlanetName(), krutiDevRegularFont, 13,
-						planetColors[innerlist.get(j).getPlanetNo()]);
-
+				drawColorShape.drawText(vx, ty, innerlist.get(j).getPlanetName(), krutiDevRegularFont,
+						tableHeadingPlanet, planetColors[innerlist.get(j).getPlanetNo()]);
 				drawColorShape.drawText(vx + tableWidth / 2 - 15, ty, innerlist.get(j).getDasaTimeStr(),
-						poppinsRegularFont, 9, planetColors[innerlist.get(j).getPlanetNo()]);
+						poppinsRegularFont, tableHeadingTimeRange, planetColors[innerlist.get(j).getPlanetNo()]);
 				ty = ty - rowHeight;
 			}
 			if (i == 2 || i == 5 || i == 8) {
@@ -286,17 +304,13 @@ public class DashaPage extends BasePage {
 		float vx = x + 12;
 		float sidePadding = 12f;
 		for (int i = 0; i < 9; i++) {
-			float ty = utility.getTextBaseline(poppinsRegularFont, vy - rowHeight, rowHeight, 13);
+			float ty = utility.getTextBaseline(poppinsRegularFont, vy - rowHeight, rowHeight, tableHeadingPlanet);
 			for (int j = 0; j < 9; j++) {
-				// drawShape.drawText(vx + 5, vy,
-				// pratyantraDasaList.get(rCount).getPlanetName(), 12, krutiDevRegularFont);
-				drawColorShape.drawText(vx, ty, pratyantraDasaList.get(rCount).getPlanetName(), krutiDevRegularFont, 12,
-						planetColors[pratyantraDasaList.get(rCount).getPlanetNo()]);
-				// drawShape.drawText(vx + tableWidth / 2 - 15, vy,
-				// pratyantraDasaList.get(rCount).getDasaTimeStr(), 10,
-				// poppinsRegularFont);
+				drawColorShape.drawText(vx, ty, pratyantraDasaList.get(rCount).getPlanetName(), krutiDevRegularFont,
+						tableHeadingPlanet, planetColors[pratyantraDasaList.get(rCount).getPlanetNo()]);
 				drawColorShape.drawText(vx + tableWidth / 2 - 15, ty, pratyantraDasaList.get(rCount).getDasaTimeStr(),
-						poppinsRegularFont, 9, planetColors[pratyantraDasaList.get(rCount).getPlanetNo()]);
+						poppinsRegularFont, tableHeadingTimeRange,
+						planetColors[pratyantraDasaList.get(rCount).getPlanetNo()]);
 				dashaStartDate = pratyantraDasaList.get(rCount).getDasaTimeStr();
 				ty = ty - rowHeight;
 				rCount++;

@@ -12,19 +12,33 @@ import org.apache.pdfbox.pdmodel.font.PDType0Font;
 
 import com.sunastrix.astroganitlib.horo.DesktopHoroNew;
 import com.sunastrix.astropdf.model.PageInfo;
+import com.sunastrix.astropdf.util.Constant;
 
 public class VrashfalPage extends BasePage {
 	Color[] planetColors = { new Color(230, 30, 70), new Color(200, 30, 160), new Color(230, 110, 0),
 			new Color(0, 90, 210), new Color(220, 30, 30), new Color(0, 150, 150), new Color(210, 130, 0),
 			new Color(50, 60, 200), new Color(0, 135, 60), new Color(140, 40, 190), new Color(180, 80, 0),
 			new Color(0, 130, 190), new Color(200, 40, 90) };
+	float planetFont1 = 16f;
+	float planetFont2 = 12f;
 
-	public VrashfalPage(DesktopHoroNew desktopHoro) {
+	public VrashfalPage(DesktopHoroNew desktopHoro, Constant constant, String langCode) {
 		this.desktopHoro = desktopHoro;
+		this.constant = constant;
+		if (!langCode.equals("0")) {
+			headingFontSize = 18f;
+			subHeadingFontSize = 12f;
+			labelFontSize = 11f;
+			valueFontSize = 11f;
+			tableHeadingFontSize = 13f;
+			tableContentFontSize = 11f;
+			planetFont1 = 14f;
+			planetFont2 = 10;
+		}
 	}
 
 	public PageInfo drawPage(PDDocument document, PDType0Font poppinsRegularFont, PDType0Font krutiDevRegularFont) {
-		String pageHeading = "o\"kZQy";
+		String pageHeading = constant.getVarshaphalChart();
 		this.document = document;
 		this.poppinsRegularFont = poppinsRegularFont;
 		this.krutiDevRegularFont = krutiDevRegularFont;
@@ -37,7 +51,7 @@ public class VrashfalPage extends BasePage {
 			drawColorShape.initialize(pageHeight, pageWidth, document, cs);
 			drawPageBorder(document, pageDetail.getPage());
 			drawCornerImages();
-			drawHeader(pageWidth, pageHeight, krutiDevRegularFont, "dLiy baVjfyaDl");
+			drawHeader1(pageWidth, pageHeight, krutiDevRegularFont, pageHeading, headingFontSize);
 			// Draw Basic Details
 			float tableX = 39f;
 			float tableY = 680f;
@@ -53,12 +67,13 @@ public class VrashfalPage extends BasePage {
 			float headHeight = 26f;
 			float headMargin = 13.2f;
 
-			String[] labels = constantHindi.birthDetailLabel;
+			String[] labels = constant.getBirthDetailLabel();
 			String[] values = { desktopHoro.getName(), getBirthDate(), desktopHoro.getBirthTime(),
 					desktopHoro.getPlace(), String.valueOf(desktopHoro.getAyan()), desktopHoro.getGanaName(),
 					desktopHoro.getLatitude(), desktopHoro.getLongitude() };
-			drawBgWithHeader(bgX, bgY, bgWidth, bgHeight, headWidth, headHeight, headMargin, "tUe fooj.k", 14);
-			drawTable(tableX, tableY, tableWidth, 4, labels, values, poppinsRegularFont, 10);
+			drawBgWithHeader(bgX, bgY, bgWidth, bgHeight, headWidth, headHeight, headMargin, constant.getBirthDetails(),
+					(int) subHeadingFontSize);
+			drawTable(tableX, tableY, tableWidth, 4, labels, values, poppinsRegularFont, (int) valueFontSize);
 
 			tableY = 250f;
 			tableWidth = 320f;
@@ -70,10 +85,11 @@ public class VrashfalPage extends BasePage {
 			bgWidth = tableWidth + 19f;
 			bgHeight = tableHeight + 30f;
 
-			drawBgWithHeader(bgX, bgY, bgWidth, bgHeight, headWidth, headHeight, headMargin, "yXu pkVZ", 14);
+			drawBgWithHeader(bgX, bgY, bgWidth, bgHeight, headWidth, headHeight, headMargin,
+					constant.getVarshaphalChart(), (int) subHeadingFontSize);
 
 			int[] planetArray = getIntArray(desktopHoro.getPositionForShodasvarg(0), 0);
-			drawChart(tableX, tableY, tableWidth, tableHeight, planetArray, 16);
+			drawChart(tableX, tableY, tableWidth, tableHeight, planetArray, (int) planetFont1);
 
 			drawFooter(poppinsRegularFont, poppinsRegularFont, 15);
 		} catch (Exception e) {
@@ -134,14 +150,14 @@ public class VrashfalPage extends BasePage {
 	void printValues(float x, float y, float width, float rowHeight, String[] labels, String[] values,
 			PDType0Font valueFont, int valueFontSize) throws IOException {
 		float tx = x;
-		float ty = utility.getTextBaseline(poppinsRegularFont, y, rowHeight, 14);
+		float ty = utility.getTextBaseline(poppinsRegularFont, y, rowHeight, labelFontSize);
 		float[] colWidth = { 102f, 144f, 102f, 142f };
 		for (int i = 0; i < labels.length; i = i + 2) {
-			drawColorShape.drawBoldText(tx + 10, ty, labels[i], krutiDevRegularFont, 14, Color.WHITE);
+			drawColorShape.drawBoldText(tx + 10, ty, labels[i], krutiDevRegularFont, labelFontSize, Color.WHITE);
 			tx += colWidth[0];
 			drawColorShape.drawText(tx + 10, ty, values[i], valueFont, valueFontSize, planetColors[i]);
 			tx += colWidth[1];
-			drawColorShape.drawBoldText(tx + 10, ty, labels[i + 1], krutiDevRegularFont, 14, Color.WHITE);
+			drawColorShape.drawBoldText(tx + 10, ty, labels[i + 1], krutiDevRegularFont, labelFontSize, Color.WHITE);
 			tx += colWidth[2];
 			drawColorShape.drawText(tx + 10, ty, values[i + 1], valueFont, valueFontSize, planetColors[i + 1]);
 			tx = x;
@@ -288,7 +304,7 @@ public class VrashfalPage extends BasePage {
 		yArrayLists.add(housePositionsY11);
 		yArrayLists.add(housePositionsY12);
 
-		String[] plaName = constantHindi.plaShortName;
+		String[] plaName = constant.getPlaShortName();
 		for (int i = 0; i < 12; i++) {
 			arrayLists.add(new ArrayList<>());
 		}
@@ -340,7 +356,7 @@ public class VrashfalPage extends BasePage {
 
 	String getBirthDate() {
 		int[] arr = desktopHoro.getBirthDate();
-		return arr[0] + "-" + constantHindi.monthName[arr[1] - 1] + "-" + arr[2];
+		return arr[0] + "-" + constant.getMonthName()[arr[1] - 1] + "-" + arr[2];
 	}
 
 	private int[] getIntArray(int[] planetPosition, int lagnaPos) {

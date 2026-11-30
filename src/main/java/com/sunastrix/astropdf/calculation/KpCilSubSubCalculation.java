@@ -4,6 +4,7 @@ import java.util.ArrayList;
 
 import com.sunastrix.astroganitlib.horo.DesktopHoroNew;
 import com.sunastrix.astropdf.model.KPCilSubSubBean;
+import com.sunastrix.astropdf.util.Constant;
 import com.sunastrix.astropdf.util.ConstantHindi;
 import com.sunastrix.astropdf.util.KpConstants;
 import com.sunastrix.astropdf.util.Utility;
@@ -13,9 +14,11 @@ public class KpCilSubSubCalculation {
 	DesktopHoroNew desktopHoro;
 	double[] planetDegree;
 	double[] kpCuspDegree;
+	Constant constant;
 
-	public KpCilSubSubCalculation(DesktopHoroNew desktopHoro) {
+	public KpCilSubSubCalculation(DesktopHoroNew desktopHoro,Constant constant) {
 		this.desktopHoro = desktopHoro;
+		this.constant=constant;
 
 	}
 
@@ -535,7 +538,7 @@ public class KpCilSubSubCalculation {
 
 	public ArrayList<KPCilSubSubBean> getCilSubSubData() {
 		ArrayList<KPCilSubSubBean> arrayList = new ArrayList<>();
-		String[] planetName = new ConstantHindi().planetName;
+		String[] planetName = constant.getPlanetName();
 
 		for (int i = 0; i <= 8; i++) {
 			arrayList.add(new KPCilSubSubBean(planetName[i + 1],

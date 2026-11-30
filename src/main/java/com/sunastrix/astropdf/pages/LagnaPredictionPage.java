@@ -15,6 +15,7 @@ import com.sunastrix.astropdf.calculation.LagnaCalculation;
 import com.sunastrix.astropdf.model.PageInfo;
 import com.sunastrix.astropdf.model.PersonalityPrediction;
 import com.sunastrix.astropdf.service_impl.PDFGenerateColorServiceImpl;
+import com.sunastrix.astropdf.util.Constant;
 
 public class LagnaPredictionPage extends BasePage {
 	/*
@@ -76,12 +77,13 @@ public class LagnaPredictionPage extends BasePage {
 	String munthaDesc;
 	int munthaBhav;
 
-	public LagnaPredictionPage(DesktopHoroNew desktopHoro, BirthDetailBean birthDetailBean) {
+	public LagnaPredictionPage(DesktopHoroNew desktopHoro, BirthDetailBean birthDetailBean, Constant constant) {
 		this.desktopHoro = desktopHoro;
 		this.birthDetailBean = birthDetailBean;
+		this.constant = constant;
 		LagnaCalculation lagnaCalculation = new LagnaCalculation(desktopHoro);
 		String lagna = lagnaCalculation.getLagna();
-		arrayList.add(new ParagraphDetail("vkidk yXu gS% " + lagna, constantHindi.lagnaDesc));
+		arrayList.add(new ParagraphDetail("vkidk yXu gS% " + lagna, constant.getLagnaDesc()));
 		PersonalityPrediction personalityPrediction = lagnaCalculation.getLagnaReport();
 		String[] heading = { "LokLFk; # yXu ds fy,".replace("#", lagna),
 				"'kkjhfjd jax :i # yXu ds fy,".replace("#", lagna),

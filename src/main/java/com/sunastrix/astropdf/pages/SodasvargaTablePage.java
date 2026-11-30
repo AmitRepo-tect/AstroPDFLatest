@@ -13,6 +13,7 @@ import org.apache.pdfbox.pdmodel.font.PDType0Font;
 import com.sunastrix.astroganitlib.horo.DesktopHoroNew;
 import com.sunastrix.astroganitlib.model.BirthDetailBean;
 import com.sunastrix.astropdf.model.PageInfo;
+import com.sunastrix.astropdf.util.Constant;
 
 public class SodasvargaTablePage extends BasePage {
 	/*
@@ -27,9 +28,17 @@ public class SodasvargaTablePage extends BasePage {
 	 * // 15 - Violet new Color(0, 125, 100) // 16 - Emerald Teal };
 	 */
 
-	public SodasvargaTablePage(DesktopHoroNew desktopHoro, BirthDetailBean birthDetailBean) {
+	public SodasvargaTablePage(DesktopHoroNew desktopHoro, BirthDetailBean birthDetailBean, Constant constant,
+			String langCode) {
 		this.desktopHoro = desktopHoro;
 		this.birthDetailBean = birthDetailBean;
+		this.constant = constant;
+		if (!langCode.equals("0")) {
+			headingFontSize = 18f;
+			subHeadingFontSize = 12f;
+			tableHeadingFontSize = 13f;
+			tableContentFontSize = 11f;
+		}
 	}
 
 	public PageInfo printShodasvargaTable(PDDocument document, PDType0Font poppinsRegularFont,
@@ -37,8 +46,7 @@ public class SodasvargaTablePage extends BasePage {
 		this.document = document;
 		this.poppinsRegularFont = poppinsRegularFont;
 		this.krutiDevRegularFont = krutiDevRegularFont;
-		return drawPage("'kksM\"koxZ rkfydk", 1);
-
+		return drawPage(constant.getShodashvargaTable(), 1);
 	}
 
 	public PageInfo printShodasvargaBhavTable(PDDocument document, PDType0Font poppinsRegularFont,
@@ -46,7 +54,7 @@ public class SodasvargaTablePage extends BasePage {
 		this.document = document;
 		this.poppinsRegularFont = poppinsRegularFont;
 		this.krutiDevRegularFont = krutiDevRegularFont;
-		return drawPage("'kksM\"koxZ Hkko rkfydk", 2);
+		return drawPage(constant.getShodashvargaBhavaTable(), 2);
 	}
 
 	public PageInfo drawPage(String heading, int tableNo) {
@@ -61,7 +69,7 @@ public class SodasvargaTablePage extends BasePage {
 			drawColorShape.initialize(pageHeight, pageWidth, document, cs);
 			drawPageBorder(document, pageDetail.getPage());
 			drawCornerImages();
-			drawHeader(pageWidth, pageHeight, krutiDevRegularFont, heading);
+			drawHeader1(pageWidth, pageHeight, krutiDevRegularFont, heading, headingFontSize);
 
 			// Draw Basic Details
 			float tableX = 39f;
@@ -77,7 +85,8 @@ public class SodasvargaTablePage extends BasePage {
 			float headWidth = 170f;
 			float headHeight = 26f;
 			float headMargin = 13.2f;
-			drawBgWithHeader(bgX, bgY, bgWidth, bgHeight, headWidth, headHeight, headMargin, heading, 14);
+			drawBgWithHeader(bgX, bgY, bgWidth, bgHeight, headWidth, headHeight, headMargin, heading,
+					(int) subHeadingFontSize);
 			drawPlanetTable(tableX, tableY, tableWidth, tableNo);
 
 			drawFooter(poppinsRegularFont, poppinsRegularFont, 15);
@@ -153,21 +162,22 @@ public class SodasvargaTablePage extends BasePage {
 	}
 
 	void populateSodavargaTable(float x, float y, float width) throws IOException {
-		String[] heading = constantHindi.shodasHeading;
-		String columnName[] = constantHindi.shodasColumnNew;
+		String[] heading = constant.getShodasHeading();
+		String columnName[] = constant.getShodasColumnNew();
 		float headerHeight = 30f;
 		float tx = x;
-		float starty = utility.getTextBaseline(krutiDevRegularFont, y, headerHeight, 18);
+		float starty = utility.getTextBaseline(krutiDevRegularFont, y, headerHeight, tableHeadingFontSize);
 		float rowHeight = 24f;
 		float boxWidth = 65f;
 		float horizontalGap = (width - boxWidth) / 10;
 		for (int i = 0; i < heading.length; i++) {
 			if (i == 0) {
-				drawColorShape.drawBoldText(tx + 5, starty, heading[i], krutiDevRegularFont, 18, Color.WHITE);
+				drawColorShape.drawBoldText(tx + 5, starty, heading[i], krutiDevRegularFont, tableHeadingFontSize,
+						Color.WHITE);
 
 			} else {
-				drawColorShape.drawCenteredBoldText(tx, boxWidth, starty, heading[i], 18, krutiDevRegularFont,
-						Color.WHITE);
+				drawColorShape.drawCenteredBoldText(tx, boxWidth, starty, heading[i], (int) tableHeadingFontSize,
+						krutiDevRegularFont, Color.WHITE);
 
 			}
 			tx += boxWidth;
@@ -217,19 +227,19 @@ public class SodasvargaTablePage extends BasePage {
 				if (j == 0) {
 					// drawColorShape.drawText(tx + 7, starty, columnName[i], krutiDevRegularFont,
 					// 14, planetColors[i]);
-					drawColorShape.drawBoldText(tx + 5, starty, columnName[i], krutiDevRegularFont, 16,
-							planetColors[i]);
+					drawColorShape.drawBoldText(tx + 5, starty, columnName[i], krutiDevRegularFont,
+							tableHeadingFontSize, planetColors[i]);
 					tx += boxWidth;
 				} else {
 					if (j == 1) {
 
-						drawColorShape.drawCenteredBoldText(tx, horizontalGap, starty, String.valueOf(arr[12]), 12,
-								poppinsRegularFont, Color.black);
+						drawColorShape.drawCenteredBoldText(tx, horizontalGap, starty, String.valueOf(arr[12]),
+								(int) tableContentFontSize, poppinsRegularFont, Color.black);
 
 					} else {
 
-						drawColorShape.drawCenteredBoldText(tx, horizontalGap, starty, String.valueOf(arr[j - 2]), 12,
-								poppinsRegularFont, Color.black);
+						drawColorShape.drawCenteredBoldText(tx, horizontalGap, starty, String.valueOf(arr[j - 2]),
+								(int) tableContentFontSize, poppinsRegularFont, Color.black);
 
 					}
 					tx += horizontalGap;
@@ -242,8 +252,8 @@ public class SodasvargaTablePage extends BasePage {
 	}
 
 	void populateSodavargaBhavTable(float x, float y, float width) throws IOException {
-		String[] heading = constantHindi.shodasHeading;
-		String columnName[] = constantHindi.shodasColumnNew;
+		String[] heading = constant.getShodasHeading();
+		String columnName[] = constant.getShodasColumnNew();
 		float headerHeight = 30f;
 		float tx = x;
 		float starty = utility.getTextBaseline(krutiDevRegularFont, y, headerHeight, 14);
@@ -251,7 +261,8 @@ public class SodasvargaTablePage extends BasePage {
 		float boxWidth = 65f;
 		float horizontalGap = (width - boxWidth) / 10;
 		for (int i = 0; i < heading.length; i++) {
-			drawColorShape.drawCenteredBoldText(tx, boxWidth, starty, heading[i], 16, krutiDevRegularFont, Color.WHITE);
+			drawColorShape.drawCenteredBoldText(tx, boxWidth, starty, heading[i], (int) tableHeadingFontSize,
+					krutiDevRegularFont, Color.WHITE);
 			tx += boxWidth;
 			boxWidth = horizontalGap;
 		}
@@ -301,8 +312,8 @@ public class SodasvargaTablePage extends BasePage {
 					 * drawColorShape.drawCenteredText(columnName[i], tx, tx + boxWidth, starty,
 					 * krutiDevRegularFont, 14, planetColors[i]);
 					 */
-					drawColorShape.drawBoldText(tx + 5, starty, columnName[i], krutiDevRegularFont, 16,
-							planetColors[i]);
+					drawColorShape.drawBoldText(tx + 5, starty, columnName[i], krutiDevRegularFont,
+							tableHeadingFontSize, planetColors[i]);
 					/*
 					 * drawColorShape.drawText(tx + 7, starty, columnName[i], krutiDevRegularFont,
 					 * 14, planetColors[i]);
@@ -314,8 +325,8 @@ public class SodasvargaTablePage extends BasePage {
 						 * drawColorShape.drawCenteredText(String.valueOf(arr[12]), tx, tx +
 						 * horizontalGap, starty, poppinsRegularFont, 10, Color.black);
 						 */
-						drawColorShape.drawCenteredBoldText(tx, horizontalGap, starty, String.valueOf(arr[12]), 12,
-								poppinsRegularFont, Color.black);
+						drawColorShape.drawCenteredBoldText(tx, horizontalGap, starty, String.valueOf(arr[12]),
+								(int) tableHeadingFontSize, poppinsRegularFont, Color.black);
 
 					} else {
 						int lagna = arr[12];
@@ -332,8 +343,8 @@ public class SodasvargaTablePage extends BasePage {
 						 * drawColorShape.drawCenteredText(String.valueOf(bhav), tx, tx + horizontalGap,
 						 * starty, poppinsRegularFont, 10, Color.black);
 						 */
-						drawColorShape.drawCenteredBoldText(tx, horizontalGap, starty, String.valueOf(bhav), 12,
-								poppinsRegularFont, Color.black);
+						drawColorShape.drawCenteredBoldText(tx, horizontalGap, starty, String.valueOf(bhav),
+								(int) tableContentFontSize, poppinsRegularFont, Color.black);
 
 					}
 					tx += horizontalGap;

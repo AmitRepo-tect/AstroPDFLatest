@@ -18,19 +18,31 @@ import com.sunastrix.astropdf.model.KPCilSubBean;
 import com.sunastrix.astropdf.model.KPCilSubSubBean;
 import com.sunastrix.astropdf.model.KPNakshatraNadiBean;
 import com.sunastrix.astropdf.model.PageInfo;
+import com.sunastrix.astropdf.util.Constant;
 
 public class KpCilPage extends BasePage {
-	Color[] planetColors = { new Color(230, 30, 70), new Color(200, 30, 160), new Color(230, 110, 0),
-			new Color(0, 90, 210), new Color(220, 30, 30), new Color(0, 150, 150), new Color(210, 130, 0),
-			new Color(50, 60, 200), new Color(0, 135, 60), new Color(140, 40, 190), new Color(180, 80, 0),
-			new Color(0, 130, 190), new Color(200, 40, 90) };
+	/*
+	 * Color[] planetColors = { new Color(230, 30, 70), new Color(200, 30, 160), new
+	 * Color(230, 110, 0), new Color(0, 90, 210), new Color(220, 30, 30), new
+	 * Color(0, 150, 150), new Color(210, 130, 0), new Color(50, 60, 200), new
+	 * Color(0, 135, 60), new Color(140, 40, 190), new Color(180, 80, 0), new
+	 * Color(0, 130, 190), new Color(200, 40, 90) };
+	 */
 
-	public KpCilPage(DesktopHoroNew desktopHoro) {
+	public KpCilPage(DesktopHoroNew desktopHoro, Constant constant, String langCode) {
 		this.desktopHoro = desktopHoro;
+		this.constant = constant;
+		if (!langCode.equals("0")) {
+			headingFontSize = 18f;
+			subHeadingFontSize = 12f;
+			tableHeadingFontSize = 13f;
+			tableContentFontSize = 12f;
+
+		}
 	}
 
 	public PageInfo drawPage(PDDocument document, PDType0Font poppinsRegularFont, PDType0Font krutiDevRegularFont) {
-		String pageHeading = "dLiy baVjfyaDl ¼lc lc½";
+		String pageHeading = constant.getCilSubSub();
 		this.document = document;
 		this.poppinsRegularFont = poppinsRegularFont;
 		this.krutiDevRegularFont = krutiDevRegularFont;
@@ -43,12 +55,12 @@ public class KpCilPage extends BasePage {
 			drawColorShape.initialize(pageHeight, pageWidth, document, cs);
 			drawPageBorder(document, pageDetail.getPage());
 			drawCornerImages();
-			drawHeader(pageWidth, pageHeight, krutiDevRegularFont, pageHeading);
+			drawHeader1(pageWidth, pageHeight, krutiDevRegularFont, pageHeading, headingFontSize);
 			// Draw Basic Details
 			float tableX = 39f;
 			float tableY = 680f;
 			float tableWidth = 514f;
-			float tableHeight = 26 + 9 * 20 + 5 * 1;
+			float tableHeight = 26 + 9 * 24 + 5 * 1;
 
 			float bgX = tableX - 10f;
 			float bgY = tableY - tableHeight + 26 - 15f;
@@ -58,7 +70,8 @@ public class KpCilPage extends BasePage {
 			float headWidth = 170f;
 			float headHeight = 26f;
 			float headMargin = 13.2f;
-			drawBgWithHeader(bgX, bgY, bgWidth, bgHeight, headWidth, headHeight, headMargin, pageHeading, 14);
+			drawBgWithHeader(bgX, bgY, bgWidth, bgHeight, headWidth, headHeight, headMargin, pageHeading,
+					(int) subHeadingFontSize);
 			drawCILSubSubTable(tableX, tableY, tableWidth);
 			tableX = 39f;
 			tableY = 400f;
@@ -85,7 +98,7 @@ public class KpCilPage extends BasePage {
 		float tx = x;
 		float ty = y;
 		float headerHeight = 26f;
-		float rowHeight = 20f;
+		float rowHeight = 24f;
 		float radius = 8;
 		int rowCount = 9;
 		float divider = 1f;
@@ -105,7 +118,7 @@ public class KpCilPage extends BasePage {
 		for (int i = 0; i < rowCount; i++) {
 			ty = ty - rowHeight - .5f;
 			if (i % 2 == 0) {
-				rowColor = new Color(252, 246, 235);
+				rowColor = Color.WHITE;
 			} else {
 				rowColor = new Color(251, 241, 225);
 			}
@@ -139,42 +152,50 @@ public class KpCilPage extends BasePage {
 	}
 
 	void populateCILSubTable(float x, float y, float width) throws IOException {
-		String[] heading = constantHindi.cusperInterLinksSubHeading;
-		ArrayList<KPCilSubSubBean> list = new KpCilSubSubCalculation(desktopHoro).getKPCilSubSubData();
+		String[] heading = constant.getCusperInterLinksSubHeading();
+		ArrayList<KPCilSubSubBean> list = new KpCilSubSubCalculation(desktopHoro, constant).getKPCilSubSubData();
 		float headerHeight = 26f;
 
 		float firstColumnWidth = 60f;
 		float columnWidth = (width - firstColumnWidth) / 4;
 		float tx = x;
-		float rowHeight = 20f;
-		float starty = utility.getTextBaseline(krutiDevRegularFont, y, headerHeight, 14);
+		float rowHeight = 24f;
+		float starty = utility.getTextBaseline(krutiDevRegularFont, y, headerHeight, tableHeadingFontSize);
 		for (int i = 0; i < heading.length; i++) {
-			drawColorShape.drawBoldText(tx + 20f, starty, heading[i], krutiDevRegularFont, 16, Color.WHITE);
+			drawColorShape.drawCenteredBoldText(tx, firstColumnWidth, starty, heading[i], (int) tableHeadingFontSize,
+					krutiDevRegularFont, Color.WHITE);
+
 			if (i < heading.length) {
 				tx += firstColumnWidth;
 				firstColumnWidth = columnWidth;
 			}
 		}
-		starty = starty - headerHeight - 3f;
-		starty = utility.getTextBaseline(krutiDevRegularFont, starty, rowHeight, 14);
+		starty = y - rowHeight - 1;
+		starty = utility.getTextBaseline(krutiDevRegularFont, starty, rowHeight, tableContentFontSize);
 		firstColumnWidth = 60f;
 		KPCilSubSubBean kpCilSubSubBean;
 		for (int i = 0; i < list.size(); i++) {
 			kpCilSubSubBean = list.get(i);
 			tx = x;
-			drawColorShape.drawText(tx + 10, starty, String.valueOf(kpCilSubSubBean.getPlanetName()),
-					krutiDevRegularFont, 16, planetColors[i]);
+
+			drawColorShape.drawCenteredBoldText(tx, firstColumnWidth, starty,
+					String.valueOf(kpCilSubSubBean.getPlanetName()), (int) tableContentFontSize, krutiDevRegularFont,
+					planetColors[i]);
 			tx += firstColumnWidth;
-			drawColorShape.drawText(tx + 10, starty, kpCilSubSubBean.getStar(), poppinsRegularFont, 12,
-					planetColors[i]);
+			drawColorShape.drawCenteredText(kpCilSubSubBean.getStar(), tx, tx + columnWidth, starty, poppinsRegularFont,
+					tableContentFontSize, planetColors[i]);
+
 			tx += columnWidth;
-			drawColorShape.drawText(tx + 10, starty, kpCilSubSubBean.getSub(), poppinsRegularFont, 12, planetColors[i]);
+			drawColorShape.drawCenteredText(kpCilSubSubBean.getSub(), tx, tx + columnWidth, starty, poppinsRegularFont,
+					tableContentFontSize, planetColors[i]);
 			tx += columnWidth;
-			drawColorShape.drawText(tx + 10, starty, kpCilSubSubBean.getSubSub(), poppinsRegularFont, 12,
-					planetColors[i]);
+
+			drawColorShape.drawCenteredText(kpCilSubSubBean.getSubSub(), tx, tx + columnWidth, starty,
+					poppinsRegularFont, tableContentFontSize, planetColors[i]);
 			tx += columnWidth;
-			drawColorShape.drawText(tx + 10, starty, kpCilSubSubBean.getPosStatus(), poppinsRegularFont, 12,
-					planetColors[i]);
+
+			drawColorShape.drawCenteredText(kpCilSubSubBean.getPosStatus(), tx, tx + columnWidth, starty,
+					poppinsRegularFont, tableContentFontSize, planetColors[i]);
 
 			starty -= rowHeight + 1;
 		}

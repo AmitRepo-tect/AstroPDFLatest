@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import com.sunastrix.astroganitlib.horo.DesktopHoroNew;
 import com.sunastrix.astropdf.model.BasicPlanetDataModel;
 import com.sunastrix.astropdf.model.BasicPlanetSubDataModel;
+import com.sunastrix.astropdf.util.Constant;
 import com.sunastrix.astropdf.util.ConstantHindi;
 
 public class PlanetAndSunPlanetPositionCalculation {
@@ -22,7 +23,7 @@ public class PlanetAndSunPlanetPositionCalculation {
 		return planetDegreeArray;
 	}
 
-	public ArrayList<BasicPlanetDataModel> getPlanetsData() {
+	public ArrayList<BasicPlanetDataModel> getPlanetsData(Constant constant) {
 		double[] plaDeg = getPlanetDegreeArray();
 		/*
 		 * String degSign = "°"; String minSign = "'"; String secSign = "\"";
@@ -30,11 +31,10 @@ public class PlanetAndSunPlanetPositionCalculation {
 		String degSign = "°";
 		String minSign = "'";
 		String secSign = "\"";
-		ConstantHindi constantHindi = new ConstantHindi();
 
-		String[] plaName = constantHindi.plaAndLagnaNames;
-		String sign[] = constantHindi.rashiName;
-		String naksh[] = constantHindi.nakshName;
+		String[] plaName = constant.getPlaAndLagnaNames();
+		String sign[] = constant.getRashiName();
+		String naksh[] = constant.getNakshName();
 		ArrayList<BasicPlanetDataModel> arrayList = new ArrayList<BasicPlanetDataModel>();
 		BasicPlanetDataModel basicPlanetDataModel;
 		for (int i = 0; i < 13; i++) {
@@ -51,16 +51,14 @@ public class PlanetAndSunPlanetPositionCalculation {
 		return arrayList;
 	}
 
-	public ArrayList<BasicPlanetSubDataModel> getPlanetsSubData() {
+	public ArrayList<BasicPlanetSubDataModel> getPlanetsSubData(Constant constant) {
 		double[] plaDeg = getPlanetDegreeArray();
 		String degSign = "°";
 		String minSign = "'";
 		String secSign = "\"";
-		ConstantHindi constantHindi = new ConstantHindi();
-		String[] plaName = constantHindi.plaAndLagnaNames;
-		String[] rashiLord = constantHindi.rashiLordName;
-
-		String[] nakshLord = constantHindi.nakshLordName;
+		String[] plaName = constant.getPlaAndLagnaNames();
+		String[] rashiLord = constant.getRashiLordName();
+		String[] nakshLord = constant.getNakshLordName();
 
 		ArrayList<BasicPlanetSubDataModel> arrayList = new ArrayList<BasicPlanetSubDataModel>();
 		for (int i = 0; i < 13; i++) {

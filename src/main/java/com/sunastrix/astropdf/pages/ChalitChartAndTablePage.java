@@ -17,6 +17,7 @@ import com.sunastrix.astropdf.calculation.TransitCalculation;
 import com.sunastrix.astropdf.model.KundliChalitTableModel;
 import com.sunastrix.astropdf.model.PageInfo;
 import com.sunastrix.astropdf.model.TransitModel;
+import com.sunastrix.astropdf.util.Constant;
 
 public class ChalitChartAndTablePage extends BasePage {
 	/*
@@ -26,14 +27,29 @@ public class ChalitChartAndTablePage extends BasePage {
 	 * Color(0, 135, 60), new Color(140, 40, 190), new Color(180, 80, 0), new
 	 * Color(0, 130, 190), new Color(200, 40, 90) };
 	 */
+	float rashiFont = 16f;
+	float planetFont = 12f;
 
-	public ChalitChartAndTablePage(DesktopHoroNew desktopHoro, BirthDetailBean birthDetailBean) {
+	public ChalitChartAndTablePage(DesktopHoroNew desktopHoro, BirthDetailBean birthDetailBean, Constant constant,
+			String langCode) {
 		this.desktopHoro = desktopHoro;
 		this.birthDetailBean = birthDetailBean;
+		this.constant = constant;
+		this.langCode = langCode;
+		if (!langCode.equals("0")) {
+			headingFontSize = 18f;
+			subHeadingFontSize = 12f;
+			labelFontSize = 11f;
+			valueFontSize = 11f;
+			rashiFont = 14;
+			planetFont = 10f;
+			tableHeadingFontSize = 14f;
+			tableContentFontSize = 11f;
+		}
 	}
 
 	public PageInfo drawPage(PDDocument document, PDType0Font poppinsRegularFont, PDType0Font krutiDevRegularFont) {
-		String pageHeading = "pfyr pkVZ vkSj rkfydk";
+		String pageHeading = constant.getChalitChartAndTable();
 		this.document = document;
 		this.poppinsRegularFont = poppinsRegularFont;
 		this.krutiDevRegularFont = krutiDevRegularFont;
@@ -53,10 +69,10 @@ public class ChalitChartAndTablePage extends BasePage {
 					cornerSize, cornerSize, 1);
 			drawColorShape.drawSvg(svgBytes, pageWidth - margin - cornerSize, margin, cornerSize, cornerSize, 2);
 			drawColorShape.drawSvg(svgBytes, margin, margin, cornerSize, cornerSize, 3);
-			drawHeader(pageWidth, pageHeight, krutiDevRegularFont, pageHeading);
+			drawHeader1(pageWidth, pageHeight, krutiDevRegularFont, pageHeading, headingFontSize);
 
 			// Draw Basic Details
-			float tableX = 39f;
+			float tableX = 35f;
 			float tableY = 480f;
 			float tableWidth = 240f;
 			float tableHeight = 220f;
@@ -70,10 +86,13 @@ public class ChalitChartAndTablePage extends BasePage {
 			float headWidth = 170f;
 			float headHeight = 30f;
 			float headMargin = 15.2f;
-			drawBgWithHeader(bgX, bgY, bgWidth, bgHeight, headWidth, headHeight, headMargin, "pfyr pkVZ", 14);
+			drawBgWithHeader(bgX, bgY, bgWidth, bgHeight, headWidth, headHeight, headMargin, constant.getChalitChart(),
+					(int) subHeadingFontSize);
 			ChalitCalculation chalitCalculation = new ChalitCalculation(desktopHoro);
 			int[] planetArray = chalitCalculation.getChalitChartArray();
-			drawChart(tableX, tableY, tableWidth, tableHeight, planetArray, planetArray[12], 12);
+			drawChart(tableX, tableY, tableWidth, tableHeight, planetArray, planetArray[12], (int) rashiFont,
+					chalitCalculation.getKpDegreeArray());
+
 			tableX = 310f;
 			tableY = 480f;
 			tableWidth = 240f;
@@ -84,10 +103,11 @@ public class ChalitChartAndTablePage extends BasePage {
 			bgY = tableY - 8f;
 			bgWidth = tableWidth + 19f;
 			bgHeight = tableHeight + 37f;
-			drawBgWithHeader(bgX, bgY, bgWidth, bgHeight, headWidth, headHeight, headMargin, "xkspj", 14);
+			drawBgWithHeader(bgX, bgY, bgWidth, bgHeight, headWidth, headHeight, headMargin,
+					constant.getNavamshaChart(), (int) subHeadingFontSize);
 			TransitModel transitModel = new TransitCalculation().calculate(birthDetailBean);
 			drawChart(tableX, tableY, tableWidth, tableHeight, transitModel.getPlaRashiArray(), transitModel.getLagna(),
-					12);
+					(int) rashiFont, null);
 			tableX = 39f;
 			tableY = 390f;
 			tableWidth = 514f;
@@ -101,7 +121,8 @@ public class ChalitChartAndTablePage extends BasePage {
 			headWidth = 170f;
 			headHeight = 26f;
 			headMargin = 13.2f;
-			drawBgWithHeader(bgX, bgY, bgWidth, bgHeight, headWidth, headHeight, headMargin, "pfyr rkfydk", 14);
+			drawBgWithHeader(bgX, bgY, bgWidth, bgHeight, headWidth, headHeight, headMargin, constant.getChalitTable(),
+					(int) subHeadingFontSize);
 			drawBhavTable(tableX, tableY, tableWidth);
 
 			drawFooter(poppinsRegularFont, poppinsRegularFont, 15);
@@ -172,17 +193,17 @@ public class ChalitChartAndTablePage extends BasePage {
 	}
 
 	void populatePlanetDetail(float x, float y, float width) throws IOException {
-		ArrayList<KundliChalitTableModel> list = new ChalitCalculation(desktopHoro).getChalitTableData();
-		String[] heading = constantHindi.chalitTableHeading;
+		ArrayList<KundliChalitTableModel> list = new ChalitCalculation(desktopHoro).getChalitTableData(constant);
+		String[] heading = constant.getChalitTableHeading();
 		float headerHeight = 30f;
 		float tx = x;
-		float starty = utility.getTextBaseline(krutiDevRegularFont, y - 1, headerHeight, 14);
+		float starty = utility.getTextBaseline(krutiDevRegularFont, y - 1, headerHeight, tableHeadingFontSize);
 		float rowHeight = 24f;
 		float boxWidth = 50;
 		float[] columnWidth = { 55f, 90f, 140f, 90f, 140f };
 		for (int i = 0; i < heading.length; i++) {
-			drawColorShape.drawCenteredBoldText(tx, columnWidth[i], starty, heading[i], 18, krutiDevRegularFont,
-					Color.WHITE);
+			drawColorShape.drawCenteredBoldText(tx, columnWidth[i], starty, heading[i], (int) tableHeadingFontSize,
+					krutiDevRegularFont, Color.WHITE);
 			tx += columnWidth[i];
 		}
 		starty = y - rowHeight - 1;
@@ -192,7 +213,8 @@ public class ChalitChartAndTablePage extends BasePage {
 			kundliChalitTableModel = list.get(i);
 			tx = x;
 			drawColorShape.drawCenteredBoldText(tx, columnWidth[0], starty,
-					String.valueOf(kundliChalitTableModel.getBhav()), 16, krutiDevRegularFont, planetColors[i]);
+					String.valueOf(kundliChalitTableModel.getBhav()), (int) tableContentFontSize, krutiDevRegularFont,
+					planetColors[i]);
 			/*
 			 * drawColorShape.drawCenteredBoldText(String.valueOf(kundliChalitTableModel.
 			 * getBhav()), tx, tx + columnWidth[0], starty, krutiDevRegularFont, 14,
@@ -200,7 +222,8 @@ public class ChalitChartAndTablePage extends BasePage {
 			 */
 			tx += columnWidth[0];
 			drawColorShape.drawCenteredBoldText(tx, columnWidth[1], starty,
-					String.valueOf(kundliChalitTableModel.getBhBegSign()), 16, krutiDevRegularFont, planetColors[i]);
+					String.valueOf(kundliChalitTableModel.getBhBegSign()), (int) tableContentFontSize,
+					krutiDevRegularFont, planetColors[i]);
 			/*
 			 * drawColorShape.drawCenteredText(String.valueOf(kundliChalitTableModel.
 			 * getBhBegSign()), tx, tx + columnWidth[1], starty, krutiDevRegularFont, 14,
@@ -208,7 +231,8 @@ public class ChalitChartAndTablePage extends BasePage {
 			 */
 			tx += columnWidth[1];
 			drawColorShape.drawCenteredBoldText(tx, columnWidth[2], starty,
-					String.valueOf(kundliChalitTableModel.getBhBegDeg()), 12, poppinsRegularFont, planetColors[i]);
+					String.valueOf(kundliChalitTableModel.getBhBegDeg()), (int) tableContentFontSize,
+					poppinsRegularFont, planetColors[i]);
 			/*
 			 * drawColorShape.drawCenteredText(String.valueOf(kundliChalitTableModel.
 			 * getBhBegDeg()), tx, tx + columnWidth[2], starty, poppinsRegularFont, 10,
@@ -216,7 +240,8 @@ public class ChalitChartAndTablePage extends BasePage {
 			 */
 			tx += columnWidth[2];
 			drawColorShape.drawCenteredBoldText(tx, columnWidth[3], starty,
-					String.valueOf(kundliChalitTableModel.getBhMidSign()), 16, krutiDevRegularFont, planetColors[i]);
+					String.valueOf(kundliChalitTableModel.getBhMidSign()), (int) tableContentFontSize,
+					krutiDevRegularFont, planetColors[i]);
 			/*
 			 * drawColorShape.drawCenteredText(String.valueOf(kundliChalitTableModel.
 			 * getBhMidSign()), tx, tx + columnWidth[3], starty, krutiDevRegularFont, 14,
@@ -224,7 +249,8 @@ public class ChalitChartAndTablePage extends BasePage {
 			 */
 			tx += columnWidth[3];
 			drawColorShape.drawCenteredBoldText(tx, columnWidth[4], starty,
-					String.valueOf(kundliChalitTableModel.getBhMidDeg()), 12, poppinsRegularFont, planetColors[i]);
+					String.valueOf(kundliChalitTableModel.getBhMidDeg()), (int) tableContentFontSize,
+					poppinsRegularFont, planetColors[i]);
 			/*
 			 * drawColorShape.drawCenteredText(String.valueOf(kundliChalitTableModel.
 			 * getBhMidDeg()), tx, tx + columnWidth[4], starty, poppinsRegularFont, 10,
@@ -236,12 +262,38 @@ public class ChalitChartAndTablePage extends BasePage {
 
 	}
 
-	void drawChart(float x, float y, float width, float height, int[] planetArray, int lagna, int rashiFontSize)
-			throws Exception {
+	void drawChart(float x, float y, float width, float height, int[] planetArray, int lagna, int rashiFontSize,
+			double[] kpDegreeArray) throws Exception {
 		byte[] svgBytes = getClass().getResourceAsStream("/images/lagna_chart_scaled.svg").readAllBytes();
 		drawColorShape.drawExactSvg(svgBytes, x, y, width, height);
-		drawRashiInBhav(x, y, width, height, planetArray[12], rashiFontSize);
-		printPlanetsInHouse(x, y, width, height, planetArray, lagna, 16);
+		if (kpDegreeArray != null) {
+			drawRashiInBhavForChalit(x, y, width, height, kpDegreeArray, rashiFontSize);
+		} else {
+			drawRashiInBhav(x, y, width, height, planetArray[12], rashiFontSize);
+		}
+
+		printPlanetsInHouse(x, y, width, height, planetArray, lagna, (int) planetFont);
+	}
+
+	private void drawRashiInBhavForChalit(float x, float y, float width, float height, double[] midDegreeArray,
+			int rashiFontSize) throws IOException {
+		int iRasi;
+		float quarterX = width / 4;
+		float quarterY = height / 4;
+		float[] x_axis = { x + 2 * quarterX, x + quarterX - 5, x + quarterX - 25, x + 2 * quarterX - 20,
+				x + quarterX - 25, x + quarterX - 5, x + 2 * quarterX, x + 3 * quarterX, x + 3 * quarterX + 25,
+				x + 2 * quarterX + 20, x + 3 * quarterX + 25, x + 3 * quarterX, };
+		float[] y_axis = { y + 2 * quarterY + 15, y + 3 * quarterY + 15, y + 3 * quarterY + 3, y + 2 * quarterY,
+				y + quarterY - 3, y + quarterY - 15, y + 2 * quarterY - 15, y + quarterY - 15, y + quarterY - 3,
+				y + 2 * quarterY, y + 3 * quarterY + 3, y + 3 * quarterY + 15 };
+
+		for (int i = 0; i < 12; i++) {
+			iRasi = (int) (midDegreeArray[i] / 30.0) + 1;
+			float tWidth = utility.getTextWidth(String.valueOf(iRasi), poppinsRegularFont, rashiFontSize);
+			float tHeight = utility.getTextHeight(poppinsRegularFont, rashiFontSize, String.valueOf(iRasi));
+			drawColorShape.drawText(x_axis[i] - tWidth / 2, y_axis[i] - tHeight / 2, String.valueOf(iRasi),
+					poppinsRegularFont, rashiFontSize, Color.black);
+		}
 	}
 
 	private void drawRashiInBhav(float x, float y, float width, float height, int lagna, int rashiFontSize)
@@ -367,7 +419,7 @@ public class ChalitChartAndTablePage extends BasePage {
 		yArrayLists.add(housePositionsY11);
 		yArrayLists.add(housePositionsY12);
 
-		String[] plaName = constantHindi.plaShortName;
+		String[] plaName = constant.getPlaShortName();
 		for (int i = 0; i < 12; i++) {
 			arrayLists.add(new ArrayList<>());
 		}

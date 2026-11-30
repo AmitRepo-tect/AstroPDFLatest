@@ -6,7 +6,7 @@ import java.util.HashMap;
 
 import com.sunastrix.astroganitlib.horo.DesktopHoroNew;
 import com.sunastrix.astropdf.model.KPNakshatraNadiBean;
-import com.sunastrix.astropdf.util.ConstantHindi;
+import com.sunastrix.astropdf.util.Constant;
 import com.sunastrix.astropdf.util.KpConstants;
 import com.sunastrix.astropdf.util.Utility;
 
@@ -14,10 +14,11 @@ public class KpNakshtraNadiCalculation {
 	DesktopHoroNew desktopHoro;
 	double[] kpPlanetDegree;
 	double[] kpCuspDegree;
+	Constant constant;
 
-	public KpNakshtraNadiCalculation(DesktopHoroNew desktopHoro) {
+	public KpNakshtraNadiCalculation(DesktopHoroNew desktopHoro, Constant constant) {
 		this.desktopHoro = desktopHoro;
-
+		this.constant = constant;
 	}
 
 	public ArrayList<KPNakshatraNadiBean> getNakshtraNadiData() {
@@ -393,11 +394,11 @@ public class KpNakshtraNadiCalculation {
 	}
 
 	private String getFormattedStringForNakshNadi(int planet, int[] plaNadi) {
-		String[] planetShortNames = new ConstantHindi().planetName;
-		StringBuilder planetName = new StringBuilder(planetShortNames[planet + 1] + "&");
+		String[] planetShortNames = constant.getPlanetName();
+		StringBuilder planetName = new StringBuilder(planetShortNames[planet + 1] + constant.getDash());
 		if (plaNadi != null) {
 			for (int i = 0; i < plaNadi.length; i++) {
-				planetName.append(plaNadi[i]).append("]");
+				planetName.append(plaNadi[i]).append(constant.getComma());
 			}
 		}
 		if (planetName.length() > 1) {

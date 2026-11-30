@@ -7,26 +7,26 @@ import com.sunastrix.astroganitlib.horo.DesktopHoroNew;
 import com.sunastrix.astroganitlib.model.BirthDetailBean;
 import com.sunastrix.astropdf.model.CharAntaraDashaModel;
 import com.sunastrix.astropdf.model.YoginiDashaModel;
-import com.sunastrix.astropdf.util.ConstantHindi;
+import com.sunastrix.astropdf.util.Constant;
 import com.sunastrix.astropdf.util.SUtil;
-
-
 
 public class YoginiDashaCalculation {
 	BirthDetailBean birthDetailBean;
 	DesktopHoroNew desktopHoro;
 	int[] duration = { 1, 2, 3, 4, 5, 6, 7, 8 };
-	String[] dashaNameArr = { "eaxyk", "fiaxyk", "/kfu;k", "Hkzejh", "Hkfædk", "mYdk", "fl)k", "ladVk" };
+	String[] dashaNameArr;
 	String[] dashaStart = new String[24];
 	String[] dashaEnd = new String[24];
 	String[] monthNames;
 	Calendar cal = null;
-	ConstantHindi constantHindi;
+	Constant constant;
 
-	public YoginiDashaCalculation(BirthDetailBean birthDetailBean, DesktopHoroNew desktopHoro) {
+	public YoginiDashaCalculation(BirthDetailBean birthDetailBean, DesktopHoroNew desktopHoro, Constant constant) {
 		this.birthDetailBean = birthDetailBean;
 		this.desktopHoro = desktopHoro;
-		constantHindi = new ConstantHindi();
+
+		this.constant = constant;
+		dashaNameArr = constant.getYoginiDashaArr();
 	}
 
 	private int getYoginiDasha() {
@@ -35,7 +35,7 @@ public class YoginiDashaCalculation {
 	}
 
 	public ArrayList<YoginiDashaModel> getYoginiDashaData() {
-		monthNames = constantHindi.monthShortName;
+		monthNames = constant.getMonthShortName();
 
 		ArrayList<YoginiDashaModel> arrayList = new ArrayList<YoginiDashaModel>();
 		int currentDasha = getYoginiDasha();
@@ -89,10 +89,10 @@ public class YoginiDashaCalculation {
 		String endDate;
 		for (int i = 0; i < 24; i++) {
 			startDate = String.valueOf(calendar.get(Calendar.DATE)) + " "
-					+ monthNames[calendar.get(Calendar.MONTH) % 12] + "] " + calendar.get(Calendar.YEAR);
+					+ monthNames[calendar.get(Calendar.MONTH) % 12] + constant.getComma() + calendar.get(Calendar.YEAR);
 			calendar.add(Calendar.YEAR, duration[dasa % 8]);
 			endDate = String.valueOf(calendar.get(Calendar.DATE)) + " " + monthNames[calendar.get(Calendar.MONTH) % 12]
-					+ "] " + calendar.get(Calendar.YEAR);
+					+ constant.getComma() + calendar.get(Calendar.YEAR);
 			dashaStart[i] = startDate;
 			dashaEnd[i] = endDate;
 			dasa++;
@@ -138,7 +138,7 @@ public class YoginiDashaCalculation {
 			cal.add(Calendar.YEAR, var6);
 			cal.add(Calendar.MONTH, var8);
 			cal.add(Calendar.DATE, var9);
-			endDate = String.valueOf(cal.get(Calendar.DATE)) + " " + monthNames[cal.get(Calendar.MONTH)] + "] "
+			endDate = String.valueOf(cal.get(Calendar.DATE)) + " " + monthNames[cal.get(Calendar.MONTH)] + constant.getComma()
 					+ cal.get(Calendar.YEAR);
 			arrayList.add(new CharAntaraDashaModel(dashaName, startDateStr, endDate));
 			startDateStr = endDate;

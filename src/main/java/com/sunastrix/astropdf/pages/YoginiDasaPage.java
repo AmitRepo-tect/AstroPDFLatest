@@ -19,6 +19,7 @@ import com.sunastrix.astropdf.calculation.YoginiDashaCalculation;
 import com.sunastrix.astropdf.model.CharAntaraDashaModel;
 import com.sunastrix.astropdf.model.PageInfo;
 import com.sunastrix.astropdf.model.YoginiDashaModel;
+import com.sunastrix.astropdf.util.Constant;
 
 public class YoginiDasaPage extends BasePage {
 	Color startColor = new Color(130, 0, 14); // #82000E
@@ -55,15 +56,35 @@ public class YoginiDasaPage extends BasePage {
 			new Color(20, 45, 100), new Color(15, 75, 40) };
 	ArrayList<YoginiDashaModel> dataList;
 	int count = 0;
+	float tableHeadingFont= 15f;
+	float tableContentFont = 10f;
 
-	public YoginiDasaPage(DesktopHoroNew desktopHoro, BirthDetailBean birthDetailBean) {
+	public YoginiDasaPage(DesktopHoroNew desktopHoro, BirthDetailBean birthDetailBean, Constant constant,
+			String langCode) {
 		this.desktopHoro = desktopHoro;
 		this.birthDetailBean = birthDetailBean;
+		this.constant = constant;
+		this.langCode = langCode;
+		if (!langCode.equals("0")) {
+			headingFontSize = 18f;
+			subHeadingFontSize = 12f;
+			tableHeadingFontSize = 13f;
+			tableContentFontSize = 11f;
+			tableHeadingFont = 12f;
+			tableContentFont = 11f;
+		} else {
+			headingFontSize = 26f;
+			subHeadingFontSize = 12f;
+			tableHeadingFontSize = 13f;
+			tableHeadingFont = 15f;
+			tableContentFont = 10f;
+		}
 		dataList = getYoginiDashaData();
 	}
 
 	ArrayList<YoginiDashaModel> getYoginiDashaData() {
-		YoginiDashaCalculation yoginiDashaCalculation = new YoginiDashaCalculation(birthDetailBean, desktopHoro);
+		YoginiDashaCalculation yoginiDashaCalculation = new YoginiDashaCalculation(birthDetailBean, desktopHoro,
+				constant);
 		return yoginiDashaCalculation.getYoginiDashaData();
 	}
 
@@ -74,7 +95,7 @@ public class YoginiDasaPage extends BasePage {
 	}
 
 	public PageInfo drawPage(PDDocument document, PDType0Font poppinsRegularFont, PDType0Font krutiDevRegularFont) {
-		String pageHeading = ";ksfxuh n'kk";
+		String pageHeading = constant.getyoginiDasha();
 		this.document = document;
 		this.poppinsRegularFont = poppinsRegularFont;
 		this.krutiDevRegularFont = krutiDevRegularFont;
@@ -87,7 +108,7 @@ public class YoginiDasaPage extends BasePage {
 			drawColorShape.initialize(pageHeight, pageWidth, document, cs);
 			drawPageBorder(document, pageDetail.getPage());
 			drawCornerImages();
-			drawHeader(pageWidth, pageHeight, krutiDevRegularFont, pageHeading);
+			drawHeader1(pageWidth, pageHeight, krutiDevRegularFont, pageHeading, headingFontSize);
 			// Draw Basic Details
 			float tableX = 39f;
 			float tableY = 700f;
@@ -181,22 +202,24 @@ public class YoginiDasaPage extends BasePage {
 
 	void populateYoginiDashaData(float x, float y, float width, float headerHeight, float rowHeight,
 			YoginiDashaModel yoginiDashaModel) throws IOException {
-		float columnWidth1 = 55;
+		float columnWidth1 = 70;
 		float columnWidth2 = 100;
-		String heading = yoginiDashaModel.getPlanetName() + " " + yoginiDashaModel.getDuration() + " ¼ "
-				+ yoginiDashaModel.getStartYear() + "&" + yoginiDashaModel.getEndYear() + " ½";
-		float starty = utility.getTextBaseline(krutiDevRegularFont, y, headerHeight, 14);
-		drawColorShape.drawCenteredBoldText(x, width, starty, heading, 14, krutiDevRegularFont, Color.BLACK);
+		String heading = yoginiDashaModel.getPlanetName() + " " + yoginiDashaModel.getDuration()
+				+ constant.getOpenBracket() + yoginiDashaModel.getStartYear() + constant.getDash()
+				+ yoginiDashaModel.getEndYear() + constant.getCloseBracket();
+		float starty = utility.getTextBaseline(krutiDevRegularFont, y, headerHeight, tableHeadingFont);
+		drawColorShape.drawCenteredBoldText(x, width, starty, heading, (int) tableHeadingFont, krutiDevRegularFont,
+				Color.BLACK);
 		ArrayList<CharAntaraDashaModel> list = yoginiDashaModel.getAntaraDashaList();
 		starty = starty - headerHeight - 2;
 		for (int i = 0; i < list.size(); i++) {
 
-			drawColorShape.drawText(x + 8, starty, list.get(i).getPlanetName(), krutiDevRegularFont, 13,
+			drawColorShape.drawText(x + 8, starty, list.get(i).getPlanetName(), krutiDevRegularFont, tableContentFont,
 					planetColors[i]);
-			drawColorShape.drawText(x + columnWidth1, starty, list.get(i).getStartDate(), krutiDevRegularFont, 13,
+			drawColorShape.drawText(x + columnWidth1, starty, list.get(i).getStartDate(), krutiDevRegularFont, tableContentFont,
 					planetColors[i]);
 			drawColorShape.drawText(x + columnWidth1 + columnWidth2, starty, list.get(i).getEndDate(),
-					krutiDevRegularFont, 13, planetColors[i]);
+					krutiDevRegularFont, tableContentFont, planetColors[i]);
 			starty -= rowHeight + 1;
 		}
 

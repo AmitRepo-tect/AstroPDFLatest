@@ -1,6 +1,10 @@
 package com.sunastrix.astropdf.util;
 
-public class ConstantHindi {
+public class ConstantHindi implements Constant {
+	public String openBracket = " ¼ ";
+	public String closeBracket = " ½";
+	public String comma = "] ";
+	public String dash = "&";
 	public String colon = "%";
 	public String degSymbol = "°";
 	public String minSymbol = "'";
@@ -11,6 +15,56 @@ public class ConstantHindi {
 	public String year = "o\"kZ";
 	public String month = "eghuk";
 	public String day = "fnu";
+	public String birthDetailAvakahadaChakra = "tUe fooj.k vkSj vodgM+k pØ";
+	public String favourableAndGhatakPoint = "vuqdwy vkSj ?kkrd vad";
+
+	public String birthDetails = "tUe fooj.k";
+	public String panchangDetails = "iapkax fooj.k";
+	public String avakahadaChakra = "vodgM+k pØ";
+	public String male = "iq:\"k";
+	public String female = "efgyk";
+	public String ghatakPoints = "?kVd¼v'kqHk½";
+	public String fanourablePoints = "vuqdwy fcanq";
+
+	public String chartName = "yXu] paæ vkSj uoeka'k pkVZ";
+	public String lagnaChart = "yXu pkVZ";
+	public String moonChart = "paæ pkVZ";
+	public String navamshaChart = "uoeka'k pkVZ";
+	public String planetAndSubPlanetPositions = "xzg vkSj lc xzg fLFkfr";
+	public String planetPosition = "xzg fLFkfr";
+	public String subPlanetPosition = "lc xzg fLFkfr";
+
+	public String chalitChartAndTable = "pfyr pkVZ vkSj rkfydk";
+	public String chalitChart = "pfyr pkVZ";
+	public String transit = "xkspj";
+	public String chalitTable = "pfyr rkfydk";
+	public String ashtakVargTable = "v\"VdoxZ rkfydk";
+	public String prastharashtakVargaTable = "çLrjv\"VdoxZ rkfydk";
+	public String vimshottariAntarDasha = "foa'kksÙkjh varj n'kk";
+	public String vimshottariPratyantarDasha = "foa'kksÙkjh çR;arj n'kk";
+	public String yoginiDasha = ";ksfxuh n'kk";
+	public String shodashvargaChart = "'kksM\"koxZ pkVZ";;
+	public String shodashvargaTable = "'kksM\"koxZ rkfydk";
+	public String shodashvargaBhavaTable = "'kksM\"koxZ Hkko rkfydk";
+	public String varshaphalChart = "o\"kZQy pkVZ";
+	public String varshaphalPlanetaryPositions = "Varshaphal Planetary Positions";
+	public String rulingPlanetsAndOthers = "'kkld xzg vkSj vU;";
+	public String rulingPlanets = "'kkld xzg";
+	public String others = "vU;";
+	public String cilSubSub = "dLiy baVjfyaDl ¼lc lc½";
+	public String nakshNadiCilSub = "xzg funsZ'ku ¼u{k= ukM+h½ vkSj dLiy baVjfyaDl ¼lc½";
+	public String nakshNadi = "xzg funsZ'ku ¼u{k= ukM+h½";
+	public String cilSub = "dLiy baVjfyaDl ¼lc½";
+	public String planetAndHouseSignificators = "Hkko funsZ'ku vkSj xzg funsZ'ku¼ [kkdk 2½";
+	public String houseSignificators = "Hkko funsZ'ku";
+	public String planetSignificatorsView2 = "xzg funsZ'ku¼ [kkdk 2½";
+	public String cusps = "Hkko laf/k";
+	public String planetSignifications = "xzg funsZ'ku";
+	public String cuspAndPlanetSignification = "Hkko laf/k vkSj xzg funsZ'ku";
+	
+	public String kpChartAndPlanetPos =  "dsih pkVZ vkSj xzg fLFkfr";
+	public String kpChart= "dsih dqaMyh pkVZ";
+	public String rashiChart= "jkf'k dqaMyh pkVZ";
 
 	public String lagnaDesc = "Hkkjrh; T;ksfr\"k esa yXu dk cgqr egRoiw.kZ LFkku gSA O;fä ds tUe ds le; esa tks jkf'k iwohZ; f{krt ij mfnr gks jgh gksrh gS ml jkf'k dks yXu jkf'k dgrs gS yXu O;fä ds thou dh NksVh ls NksVh ?kVuk ds ckjs esa enn djrk gSA";
 
@@ -38,8 +92,10 @@ public class ConstantHindi {
 			"October", "November", "December" };
 	public String[] praPlaName = { "lq", "p", "ea", "cq", "xq", "'kq", "'k", "y", ";ks" };
 	public String[] praPlaFullName = { "lw;Z", "pUnz", "eaxy", "cq/k", "xq:", "'kqØ", "'kfu", "yXu", ";ksx" };
-	public String[] rashiNames= { "", "es\"k", "o`\"kHk", "feFkqu", "ddZ", "flag", "dU;k", "rqyk", "o`f'p", "/kuq",
+	public String[] rashiNames = { "", "es\"k", "o`\"kHk", "feFkqu", "ddZ", "flag", "dU;k", "rqyk", "o`f'p", "/kuq",
 			"edj", "dqaHk", "ehu", ";ksx" };
+	public String[] rashiShortNames = { "", "es\"k", "o`\"kHk", "feFkqu", "ddZ", "flag", "dU;k", "rqyk", "o`f'p",
+			"/kuq", "edj", "dqaHk", "ehu", ";ksx" };
 //	public String[] rashiName = { "मेष", "वृष", "मिथुन", "कर्क", "सिंह", "कन्या", "तुला", "वृश्चिक", "धनु", "मकर", "कुंभ",
 //			"मीन" };
 	public String[] plaAndLagnaNames = { "yXu", "lw;Z", "paæ", "eax", "cq/k", "xq#", "'kqØ", "'kfu", "jkgq", "dsrq",
@@ -164,16 +220,881 @@ public class ConstantHindi {
 			"fe= jkf'k;ka", "'kqHk yXu", "HkkX;'kkyh /kkrq", "HkkX; jRu" };
 
 	public static String[] prastakvargaLabels = { "lw;Z", "paæ", "eaxy", "cq/k", "xq#", "'kqØ", "'kfu ", "jkgq" };
-	public String[] planets = {
-		    "jkf'k",   // राशि
-		    "lw;Z",    // सूर्य
-		    "pUnz",    // चन्द्र
-		    "eaxy",    // मंगल
-		    "cq/k",     // बुध
-		    "xq:",     // गुरु
-		    "'kqØ",    // शुक्र
-		    "'kfu",    // शनि
-		    "dqy"      // कुल
-		};
+	public String[] planets = { "jkf'k", "lw;Z", "pUnz", "eaxy", "cq/k", "xq:", "'kqØ", "'kfu", "dqy" };
+	private String[] vimDasaPlanets = { "dsrq", "'kqØ", "lw;Z", "paæ", "eaxy", "jkgq", "xq#", "'kfu", "cq/k" };
+	String[] yoginiDashaArr = { "eaxyk", "fiaxyk", "/kfu;k", "Hkzejh", "Hkfædk", "mYdk", "fl)k", "ladVk" };
 
+	@Override
+	public String getColon() {
+		// TODO Auto-generated method stub
+		return colon;
+	}
+
+	@Override
+	public String getOpenBracket() {
+		// TODO Auto-generated method stub
+		return openBracket;
+	}
+
+	@Override
+	public String getCloseBracket() {
+		// TODO Auto-generated method stub
+		return closeBracket;
+	}
+
+	@Override
+	public String getComma() {
+		// TODO Auto-generated method stub
+		return comma;
+	}
+
+	@Override
+	public String getDash() {
+		// TODO Auto-generated method stub
+		return dash;
+	}
+
+	@Override
+	public String getDegSymbol() {
+		// TODO Auto-generated method stub
+		return degSymbol;
+	}
+
+	@Override
+	public String getMinSymbol() {
+		// TODO Auto-generated method stub
+		return minSymbol;
+	}
+
+	@Override
+	public String getSecSymbol() {
+		// TODO Auto-generated method stub
+		return secSymbol;
+	}
+
+	@Override
+	public String getJeevanRatan() {
+		// TODO Auto-generated method stub
+		return jeevanRatan;
+	}
+
+	@Override
+	public String getPunyaRatan() {
+		// TODO Auto-generated method stub
+		return punyaRatan;
+	}
+
+	@Override
+	public String getBhagyaRatan() {
+		// TODO Auto-generated method stub
+		return bhagyaRatan;
+	}
+
+	@Override
+	public String getYear() {
+		// TODO Auto-generated method stub
+		return year;
+	}
+
+	@Override
+	public String getMonth() {
+		// TODO Auto-generated method stub
+		return month;
+	}
+
+	@Override
+	public String getDay() {
+		// TODO Auto-generated method stub
+		return day;
+	}
+
+	@Override
+	public String getLagnaDesc() {
+		// TODO Auto-generated method stub
+		return lagnaDesc;
+	}
+
+	@Override
+	public String[] getPlanetNameWithLagna() {
+		// TODO Auto-generated method stub
+		return planetNameWithLagna;
+	}
+
+	@Override
+	public String[] getRasiShortNames() {
+		// TODO Auto-generated method stub
+		return rasiShortNames;
+	}
+
+	@Override
+	public String[] getNaksShortNames() {
+		// TODO Auto-generated method stub
+		return naksShortNames;
+	}
+
+	@Override
+	public String[] getBirthDetailLabel() {
+		// TODO Auto-generated method stub
+		return birthDetailLabel;
+	}
+
+	@Override
+	public String[] getPanchangLabel() {
+		// TODO Auto-generated method stub
+		return panchangLabel;
+	}
+
+	@Override
+	public String[] getPanchangLabelNew() {
+		// TODO Auto-generated method stub
+		return panchangLabelNew;
+	}
+
+	@Override
+	public String[] getAvakahadaChakarLabel() {
+		// TODO Auto-generated method stub
+		return avakahadaChakarLabel;
+	}
+
+	@Override
+	public String[] getMonthShortName() {
+		// TODO Auto-generated method stub
+		return monthShortName;
+	}
+
+	@Override
+	public String[] getMonthName() {
+		// TODO Auto-generated method stub
+		return monthName;
+	}
+
+	@Override
+	public String[] getPraPlaName() {
+		// TODO Auto-generated method stub
+		return praPlaName;
+	}
+
+	@Override
+	public String[] getPraPlaFullName() {
+		// TODO Auto-generated method stub
+		return praPlaFullName;
+	}
+
+	@Override
+	public String[] getRashiNames() {
+		// TODO Auto-generated method stub
+		return rashiNames;
+	}
+
+	@Override
+	public String[] getRashiShortNames() {
+		// TODO Auto-generated method stub
+		return rashiShortNames;
+	}
+
+	@Override
+	public String[] getRashiName() {
+		// TODO Auto-generated method stub
+		return rashiName;
+	}
+
+	@Override
+	public String[] getPlaAndLagnaNames() {
+		// TODO Auto-generated method stub
+		return plaAndLagnaNames;
+	}
+
+	@Override
+	public String[] getNakshName() {
+		// TODO Auto-generated method stub
+		return nakshName;
+	}
+
+	@Override
+	public String[] getRashiLordName() {
+		// TODO Auto-generated method stub
+		return rashiLordName;
+	}
+
+	@Override
+	public String[] getNakshLord() {
+		// TODO Auto-generated method stub
+		return nakshLord;
+	}
+
+	@Override
+	public String[] getNakshLordName() {
+		// TODO Auto-generated method stub
+		return nakshLordName;
+	}
+
+	@Override
+	public String[] getPlaShortName() {
+		// TODO Auto-generated method stub
+		return plaShortName;
+	}
+
+	@Override
+	public String[] getShodasColumn() {
+		// TODO Auto-generated method stub
+		return shodasColumn;
+	}
+
+	@Override
+	public String[] getShodasColumnNew() {
+		// TODO Auto-generated method stub
+		return shodasColumnNew;
+	}
+
+	@Override
+	public String[] getShodasHeading() {
+		// TODO Auto-generated method stub
+		return shodasHeading;
+	}
+
+	@Override
+	public String[] getPlanetName() {
+		// TODO Auto-generated method stub
+		return planetName;
+	}
+
+	@Override
+	public String[] getVimDasaPlanets() {
+		// TODO Auto-generated method stub
+		return vimDasaPlanets;
+	}
+
+	@Override
+	public String[] getRasiLordFullNameList() {
+		// TODO Auto-generated method stub
+		return rasiLordFullNameList;
+	}
+
+	@Override
+	public String[] getNakshatraLordFullNameList() {
+		// TODO Auto-generated method stub
+		return nakshatraLordFullNameList;
+	}
+
+	@Override
+	public String[] getKpRulingPlanetsLabelList() {
+		// TODO Auto-generated method stub
+		return kpRulingPlanetsLabelList;
+	}
+
+	@Override
+	public String[] getKpMiscLabelList() {
+		// TODO Auto-generated method stub
+		return kpMiscLabelList;
+	}
+
+	@Override
+	public String[] getPlanetAndLagnaNameList() {
+		// TODO Auto-generated method stub
+		return planetAndLagnaNameList;
+	}
+
+	@Override
+	public String[] getRasiLordShortNameList() {
+		// TODO Auto-generated method stub
+		return rasiLordShortNameList;
+	}
+
+	@Override
+	public String[] getNakLordShortNameList() {
+		// TODO Auto-generated method stub
+		return nakLordShortNameList;
+	}
+
+	@Override
+	public String[] getPlaNameShort() {
+		// TODO Auto-generated method stub
+		return plaNameShort;
+	}
+
+	@Override
+	public String[] getDays() {
+		// TODO Auto-generated method stub
+		return days;
+	}
+
+	@Override
+	public String[] getDaylrd() {
+		// TODO Auto-generated method stub
+		return daylrd;
+	}
+
+	@Override
+	public String[] getRas() {
+		// TODO Auto-generated method stub
+		return ras;
+	}
+
+	@Override
+	public String[] getRaslrd() {
+		// TODO Auto-generated method stub
+		return raslrd;
+	}
+
+	@Override
+	public String[] getNaklrd() {
+		// TODO Auto-generated method stub
+		return naklrd;
+	}
+
+	@Override
+	public String[] getTit() {
+		// TODO Auto-generated method stub
+		return tit;
+	}
+
+	@Override
+	public String[] getNak() {
+		// TODO Auto-generated method stub
+		return nak;
+	}
+
+	@Override
+	public String[] getYog() {
+		// TODO Auto-generated method stub
+		return yog;
+	}
+
+	@Override
+	public String[] getX1() {
+		// TODO Auto-generated method stub
+		return x1;
+	}
+
+	@Override
+	public String[] getGraha() {
+		// TODO Auto-generated method stub
+		return graha;
+	}
+
+	@Override
+	public String[] getBhavaNum() {
+		// TODO Auto-generated method stub
+		return bhavaNum;
+	}
+
+	@Override
+	public String[] getKaran() {
+		// TODO Auto-generated method stub
+		return karan;
+	}
+
+	@Override
+	public String[] getPaksha() {
+		// TODO Auto-generated method stub
+		return paksha;
+	}
+
+	@Override
+	public String[] getDiv() {
+		// TODO Auto-generated method stub
+		return div;
+	}
+
+	@Override
+	public String[] getMangalDosh() {
+		// TODO Auto-generated method stub
+		return mangalDosh;
+	}
+
+	@Override
+	public String[] getGana() {
+		// TODO Auto-generated method stub
+		return gana;
+	}
+
+	@Override
+	public String[] getVasya() {
+		// TODO Auto-generated method stub
+		return vasya;
+	}
+
+	@Override
+	public String[] getPaya() {
+		// TODO Auto-generated method stub
+		return paya;
+	}
+
+	@Override
+	public String[] getDeb() {
+		// TODO Auto-generated method stub
+		return deb;
+	}
+
+	@Override
+	public String[] getExal() {
+		// TODO Auto-generated method stub
+		return exal;
+	}
+
+	@Override
+	public String[] getAspects() {
+		// TODO Auto-generated method stub
+		return aspects;
+	}
+
+	@Override
+	public String[] getPlanetNameVim() {
+		// TODO Auto-generated method stub
+		return planetNameVim;
+	}
+
+	@Override
+	public String[] getPlaName() {
+		// TODO Auto-generated method stub
+		return plaName;
+	}
+
+	@Override
+	public String[] getOutcomes() {
+		// TODO Auto-generated method stub
+		return outcomes;
+	}
+
+	@Override
+	public String getAyan() {
+		// TODO Auto-generated method stub
+		return ayan;
+	}
+
+	@Override
+	public String[] getX9() {
+		// TODO Auto-generated method stub
+		return x9;
+	}
+
+	@Override
+	public String[] getVarna() {
+		// TODO Auto-generated method stub
+		return varna;
+	}
+
+	@Override
+	public String[] getYoni() {
+		// TODO Auto-generated method stub
+		return yoni;
+	}
+
+	@Override
+	public String[] getNadi() {
+		// TODO Auto-generated method stub
+		return nadi;
+	}
+
+	@Override
+	public String[] getPlanetPosHeading() {
+		// TODO Auto-generated method stub
+		return planetPosHeading;
+	}
+
+	@Override
+	public String[] getVarshfalPlanetPosHeading() {
+		// TODO Auto-generated method stub
+		return varshfalPlanetPosHeading;
+	}
+
+	@Override
+	public String[] getSubPlanetPosHeading() {
+		// TODO Auto-generated method stub
+		return subPlanetPosHeading;
+	}
+
+	@Override
+	public String[] getChalitTableHeading() {
+		// TODO Auto-generated method stub
+		return chalitTableHeading;
+	}
+
+	@Override
+	public String[] getAshatakvargHeading() {
+		// TODO Auto-generated method stub
+		return ashatakvargHeading;
+	}
+
+	@Override
+	public String[] getBhavSandhiHeading() {
+		// TODO Auto-generated method stub
+		return bhavSandhiHeading;
+	}
+
+	@Override
+	public String[] getPlanetSignificatorHeading() {
+		// TODO Auto-generated method stub
+		return planetSignificatorHeading;
+	}
+
+	@Override
+	public String[] getPlanetSignificator2Heading() {
+		// TODO Auto-generated method stub
+		return planetSignificator2Heading;
+	}
+
+	@Override
+	public String[] getBhavSignificatorHeading() {
+		// TODO Auto-generated method stub
+		return bhavSignificatorHeading;
+	}
+
+	@Override
+	public String[] getRulingPlanetsHeading() {
+		// TODO Auto-generated method stub
+		return rulingPlanetsHeading;
+	}
+
+	@Override
+	public String[] getMiscHeading() {
+		// TODO Auto-generated method stub
+		return miscHeading;
+	}
+
+	@Override
+	public String[] getNakshNadiHeading() {
+		// TODO Auto-generated method stub
+		return nakshNadiHeading;
+	}
+
+	@Override
+	public String[] getCusperInterLinksHeading() {
+		// TODO Auto-generated method stub
+		return cusperInterLinksHeading;
+	}
+
+	@Override
+	public String[] getCusperInterLinksSubHeading() {
+		// TODO Auto-generated method stub
+		return cusperInterLinksSubHeading;
+	}
+
+	@Override
+	public String[] getGemstoneLabel() {
+		// TODO Auto-generated method stub
+		return gemstoneLabel;
+	}
+
+	@Override
+	public String[] getShodasChartHeading() {
+		// TODO Auto-generated method stub
+		return shodasChartHeading;
+	}
+
+	@Override
+	public String[] getPlaConsiderationHeading() {
+		// TODO Auto-generated method stub
+		return plaConsiderationHeading;
+	}
+
+	@Override
+	public String[] getLifePredictionHeading() {
+		// TODO Auto-generated method stub
+		return lifePredictionHeading;
+	}
+
+	@Override
+	public String[] getGhatakLabels() {
+		// TODO Auto-generated method stub
+		return ghatakLabels;
+	}
+
+	@Override
+	public String[] getFavourableLabels() {
+		// TODO Auto-generated method stub
+		return favourableLabels;
+	}
+
+	@Override
+	public String[] getPrastakvargaLabels() {
+		// TODO Auto-generated method stub
+		return prastakvargaLabels;
+	}
+
+	@Override
+	public String[] getPlanets() {
+		// TODO Auto-generated method stub
+		return planets;
+	}
+
+	@Override
+	public String[] getYoginiDashaArr() {
+		// TODO Auto-generated method stub
+		return yoginiDashaArr;
+	}
+
+	@Override
+	public String getBirthDetailAvakahadaChakra() {
+		// TODO Auto-generated method stub
+		return birthDetailAvakahadaChakra;
+	}
+
+	@Override
+	public String getBirthDetails() {
+		// TODO Auto-generated method stub
+		return birthDetails;
+	}
+
+	@Override
+	public String getPanchangDetails() {
+		// TODO Auto-generated method stub
+		return panchangDetails;
+	}
+
+	@Override
+	public String getAvakahadaChakra() {
+		// TODO Auto-generated method stub
+		return avakahadaChakra;
+	}
+
+	@Override
+	public String getMale() {
+		// TODO Auto-generated method stub
+		return male;
+	}
+
+	@Override
+	public String getFemale() {
+		// TODO Auto-generated method stub
+		return female;
+	}
+
+	@Override
+	public String getFavourableAndGhatakPoint() {
+		// TODO Auto-generated method stub
+		return favourableAndGhatakPoint;
+	}
+
+	@Override
+	public String getGhatakPoint() {
+		// TODO Auto-generated method stub
+		return ghatakPoints;
+	}
+
+	@Override
+	public String getFavourablePoint() {
+		// TODO Auto-generated method stub
+		return fanourablePoints;
+	}
+
+	@Override
+	public String getChartName() {
+		// TODO Auto-generated method stub
+		return chartName;
+	}
+
+	@Override
+	public String getLagnaChart() {
+		// TODO Auto-generated method stub
+		return lagnaChart;
+	}
+
+	@Override
+	public String getMoonChart() {
+		// TODO Auto-generated method stub
+		return moonChart;
+	}
+
+	@Override
+	public String getNavamshaChart() {
+		// TODO Auto-generated method stub
+		return navamshaChart;
+	}
+
+	@Override
+	public String getPlanetAndSubPlanetPositions() {
+		// TODO Auto-generated method stub
+		return planetAndSubPlanetPositions;
+	}
+
+	@Override
+	public String getPlanetPosition() {
+		// TODO Auto-generated method stub
+		return planetPosition;
+	}
+
+	@Override
+	public String getSubPlanetPosition() {
+		// TODO Auto-generated method stub
+		return subPlanetPosition;
+	}
+
+	@Override
+	public String getChalitChartAndTable() {
+		// TODO Auto-generated method stub
+		return chalitChartAndTable;
+	}
+
+	@Override
+	public String getChalitChart() {
+		// TODO Auto-generated method stub
+		return chalitChart;
+	}
+
+	@Override
+	public String getTransit() {
+		// TODO Auto-generated method stub
+		return transit;
+	}
+
+	@Override
+	public String getChalitTable() {
+		// TODO Auto-generated method stub
+		return chalitTable;
+	}
+
+	@Override
+	public String getAshtakvargaTable() {
+		// TODO Auto-generated method stub
+		return ashtakVargTable;
+	}
+
+	@Override
+	public String getPrastharashtakVargaTable() {
+		// TODO Auto-generated method stub
+		return prastharashtakVargaTable;
+	}
+
+	@Override
+	public String getVimshottariAntarDasha() {
+		// TODO Auto-generated method stub
+		return vimshottariAntarDasha;
+	}
+
+	@Override
+	public String getVimshottariPratyantarDasha() {
+		// TODO Auto-generated method stub
+		return vimshottariPratyantarDasha;
+	}
+
+	@Override
+	public String getyoginiDasha() {
+		// TODO Auto-generated method stub
+		return yoginiDasha;
+	}
+
+	@Override
+	public String getShodashvargaChart() {
+		// TODO Auto-generated method stub
+		return shodashvargaChart;
+	}
+
+	@Override
+	public String getShodashvargaTable() {
+		// TODO Auto-generated method stub
+		return shodashvargaTable;
+	}
+
+	@Override
+	public String getShodashvargaBhavaTable() {
+		// TODO Auto-generated method stub
+		return shodashvargaBhavaTable;
+	}
+
+	@Override
+	public String getVarshaphalChart() {
+		// TODO Auto-generated method stub
+		return varshaphalChart;
+	}
+
+	@Override
+	public String getVarshaphalPlanetaryPositions() {
+		// TODO Auto-generated method stub
+		return varshaphalPlanetaryPositions;
+	}
+
+	@Override
+	public String getRulingPlanetsAndOthers() {
+		// TODO Auto-generated method stub
+		return rulingPlanetsAndOthers;
+	}
+
+	@Override
+	public String getRulingPlanets() {
+		// TODO Auto-generated method stub
+		return rulingPlanets;
+	}
+
+	@Override
+	public String getothers() {
+		// TODO Auto-generated method stub
+		return others;
+	}
+
+	@Override
+	public String getCilSubSub() {
+		// TODO Auto-generated method stub
+		return cilSubSub;
+	}
+
+	@Override
+	public String getNakshNadiCilSub() {
+		// TODO Auto-generated method stub
+		return nakshNadiCilSub;
+	}
+
+	@Override
+	public String getNakshNadi() {
+		// TODO Auto-generated method stub
+		return nakshNadi;
+	}
+
+	@Override
+	public String getCilSub() {
+		// TODO Auto-generated method stub
+		return cilSub;
+	}
+
+	@Override
+	public String getPlanetAndHouseSignificators() {
+		// TODO Auto-generated method stub
+		return planetAndHouseSignificators;
+	}
+
+	@Override
+	public String getHouseSignificators() {
+		// TODO Auto-generated method stub
+		return houseSignificators;
+	}
+
+	@Override
+	public String getPlanetSignificatorsView2() {
+		// TODO Auto-generated method stub
+		return planetSignificatorsView2;
+	}
+
+	@Override
+	public String getCusps() {
+		// TODO Auto-generated method stub
+		return cusps;
+	}
+
+	@Override
+	public String getPlanetSignifications() {
+		// TODO Auto-generated method stub
+		return planetSignifications;
+	}
+
+	@Override
+	public String getCuspAndPlanetSignification() {
+		// TODO Auto-generated method stub
+		return cuspAndPlanetSignification;
+	}
+	
+	@Override
+	public String getKpChartAndPlanetPos() {
+		// TODO Auto-generated method stub
+		return kpChartAndPlanetPos;
+	}
+	@Override
+	public String getRashiChart() {
+		// TODO Auto-generated method stub
+		return rashiChart;
+	}
+	@Override
+	public String getKpChart() {
+		// TODO Auto-generated method stub
+		return kpChart;
+	}
 }

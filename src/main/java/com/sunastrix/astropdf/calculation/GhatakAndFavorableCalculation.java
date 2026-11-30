@@ -30,15 +30,23 @@ public class GhatakAndFavorableCalculation {
 		return ((int) plaDegArray[2] / 30) + 1;
 	}
 
-	public GhatChakarBean getGhatChakarData() {
-
+	public GhatChakarBean getGhatChakarDataHi() {
 		ArrayList<GhatChakarBean> list = getGatakList("/json/ghatak_point_hi.json");
 		return list.get(getMoonSign());
 	}
 
-	public FavourablePointBean getFavourableData() {
-		ArrayList<FavourablePointBean> list = getFavourableList("/json/favourable_point_hi.json");
+	public GhatChakarBean getGhatChakarDataEn() {
+		ArrayList<GhatChakarBean> list = getGatakList("/json/ghatak_point.json");
+		return list.get(getMoonSign());
+	}
 
+	public FavourablePointBean getFavourableDataHi() {
+		ArrayList<FavourablePointBean> list = getFavourableList("/json/favourable_point_hi.json");
+		return list.get(getMoonSign());
+	}
+
+	public FavourablePointBean getFavourableDataEn() {
+		ArrayList<FavourablePointBean> list = getFavourableList("/json/favourable_point.json");
 		return list.get(getMoonSign());
 	}
 

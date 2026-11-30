@@ -19,6 +19,7 @@ import com.sunastrix.astropdf.model.NakshtraReportBean;
 import com.sunastrix.astropdf.model.PageInfo;
 import com.sunastrix.astropdf.model.PersonalityPrediction;
 import com.sunastrix.astropdf.service_impl.PDFGenerateColorServiceImpl;
+import com.sunastrix.astropdf.util.Constant;
 
 public class NakshReportPage extends BasePage {
 	/*
@@ -79,13 +80,14 @@ public class NakshReportPage extends BasePage {
 	String munthaDesc;
 	int munthaBhav;
 
-	public NakshReportPage(DesktopHoroNew desktopHoro, BirthDetailBean birthDetailBean) {
+	public NakshReportPage(DesktopHoroNew desktopHoro, BirthDetailBean birthDetailBean, Constant constant) {
 		this.desktopHoro = desktopHoro;
 		this.birthDetailBean = birthDetailBean;
+		this.constant = constant;
 		NakshtraReportCalculation calculation = new NakshtraReportCalculation(desktopHoro);
 		String nakshtra = calculation.getNakshtra();
 		NakshtraReportBean prediction = calculation.getReport();
-		arrayList.add(new ParagraphDetail("vkidk u{k= gS% " + nakshtra, constantHindi.lagnaDesc));
+		arrayList.add(new ParagraphDetail("vkidk u{k= gS% " + nakshtra, constant.getLagnaDesc()));
 		String[] heading = { "u{k= Qy", "f'k{kk vkSj vk;", "ikfjokfjd thou" };
 		String[] arr = { prediction.getReports(), prediction.getEducation(), prediction.getFamily() };
 		for (int i = 0; i < heading.length; i++) {

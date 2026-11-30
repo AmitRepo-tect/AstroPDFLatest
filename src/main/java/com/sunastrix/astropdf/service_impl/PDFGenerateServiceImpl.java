@@ -999,7 +999,8 @@ public class PDFGenerateServiceImpl implements PDFGenerateService {
 		drawShape.drawColumn(points);
 		float[] xaxis = { x + 10, x + 60, x + 130, x + 230, x + 310 };
 		printHeading(xaxis, pageHeight - 75, constantHindi.planetPosHeading);
-		ArrayList<BasicPlanetDataModel> list = new PlanetAndSunPlanetPositionCalculation(desktopHoro).getPlanetsData();
+		ArrayList<BasicPlanetDataModel> list = new PlanetAndSunPlanetPositionCalculation(desktopHoro)
+				.getPlanetsData(constantHindi);
 		populatePlanetTable(xaxis, y + 325, list);
 	}
 
@@ -1041,7 +1042,7 @@ public class PDFGenerateServiceImpl implements PDFGenerateService {
 		float[] xaxis = { x + 10, x + 60, x + 170, x + 220, x + 270, x + 320 };
 		printHeading(xaxis, pageHeight - 455, constantHindi.subPlanetPosHeading);
 		ArrayList<BasicPlanetSubDataModel> list = new PlanetAndSunPlanetPositionCalculation(desktopHoro)
-				.getPlanetsSubData();
+				.getPlanetsSubData(constantHindi);
 		populateSubPlanetTable(xaxis, y + 325, list);
 	}
 
@@ -1149,7 +1150,7 @@ public class PDFGenerateServiceImpl implements PDFGenerateService {
 		drawShape.drawColumn(points);
 		float[] xaxis = { x + 10, x + 40, x + 90, x + 190, x + 245 };
 		printHeading(xaxis, pageHeight - 75, constantHindi.chalitTableHeading);
-		ArrayList<KundliChalitTableModel> list = new ChalitCalculation(desktopHoro).getChalitTableData();
+		ArrayList<KundliChalitTableModel> list = new ChalitCalculation(desktopHoro).getChalitTableData(constantHindi);
 		populateChalitTableData(xaxis, y + 300, list);
 
 	}
@@ -1526,7 +1527,8 @@ public class PDFGenerateServiceImpl implements PDFGenerateService {
 	}
 
 	ArrayList<YoginiDashaModel> getYoginiDashaData() {
-		YoginiDashaCalculation yoginiDashaCalculation = new YoginiDashaCalculation(birthDetailBean, desktopHoro);
+		YoginiDashaCalculation yoginiDashaCalculation = new YoginiDashaCalculation(birthDetailBean, desktopHoro,
+				constantHindi);
 		return yoginiDashaCalculation.getYoginiDashaData();
 	}
 
@@ -2058,7 +2060,7 @@ public class PDFGenerateServiceImpl implements PDFGenerateService {
 		float[] y = { pageHeight - 230f + 90, pageHeight - 230f + 132, pageHeight - 230f + 122, pageHeight - 230f + 80,
 				pageHeight - 230f + 40, pageHeight - 230f + 30, pageHeight - 230f + 70, pageHeight - 230f + 30,
 				pageHeight - 230f + 40, pageHeight - 230f + 80, pageHeight - 230f + 122, pageHeight - 230f + 132 };
-		KpKundliCalculation kpKundliCalculation = new KpKundliCalculation(desktopHoro);
+		KpKundliCalculation kpKundliCalculation = new KpKundliCalculation(desktopHoro, constantHindi);
 		int[] kpChartArray = kpKundliCalculation.getKPLagnaRashiKundliPlanetsRashiArray();
 		int[] kpDegArray = kpKundliCalculation.getKpChartArray();
 		int[] planetArray = new int[13];
@@ -2079,7 +2081,8 @@ public class PDFGenerateServiceImpl implements PDFGenerateService {
 		float[] y1 = { pageHeight - 430f + 90, pageHeight - 430f + 132, pageHeight - 430f + 122, pageHeight - 430f + 80,
 				pageHeight - 430f + 40, pageHeight - 430f + 30, pageHeight - 430f + 70, pageHeight - 430f + 30,
 				pageHeight - 430f + 40, pageHeight - 430f + 80, pageHeight - 430f + 122, pageHeight - 430f + 132 };
-		int[] planetArray = new KpKundliCalculation(desktopHoro).getKPLagnaRashiKundliPlanetsRashiArray();
+		int[] planetArray = new KpKundliCalculation(desktopHoro, constantHindi)
+				.getKPLagnaRashiKundliPlanetsRashiArray();
 		drawRashiInBhav(x1, y1, planetArray[12]);
 
 		printPlanetsInHouse(20f, pageHeight - 430f, planetArray, planetArray[12]);
@@ -2105,7 +2108,8 @@ public class PDFGenerateServiceImpl implements PDFGenerateService {
 
 		float[] xaxis = { x + 10, x + 60, x + 170, x + 220, x + 270, x + 320 };
 		printHeading(xaxis, pageHeight - 75, constantHindi.subPlanetPosHeading);
-		ArrayList<BasicKundliPlanetSubData> list = new KpKundliCalculation(desktopHoro).getKPPlanetsData();
+		ArrayList<BasicKundliPlanetSubData> list = new KpKundliCalculation(desktopHoro, constantHindi)
+				.getKPPlanetsData();
 		populateKPPlanetTable(xaxis, y + 325, list);
 	}
 
@@ -2148,7 +2152,7 @@ public class PDFGenerateServiceImpl implements PDFGenerateService {
 		drawShape.drawColumn(points);
 		float[] xaxis = { x + 10, x + 60, x + 170, x + 220, x + 270, x + 320 };
 		printHeading(xaxis, pageHeight - 455, constantHindi.bhavSandhiHeading);
-		ArrayList<BasicKundliPlanetSubData> list = new KpKundliCalculation(desktopHoro).getKPCuspData();
+		ArrayList<BasicKundliPlanetSubData> list = new KpKundliCalculation(desktopHoro, constantHindi).getKPCuspData();
 		populateKPSubPlanetTable(xaxis, y + 300, list);
 	}
 
@@ -2189,7 +2193,7 @@ public class PDFGenerateServiceImpl implements PDFGenerateService {
 			drawShape.drawColumn(points);
 			float[] xaxis = { x + 5, x + 40 };
 			printHeading(xaxis, pageHeight - 75, constantHindi.planetSignificatorHeading);
-			ArrayList<PlanetSignificationBean> list = new KpKundliCalculation(desktopHoro)
+			ArrayList<PlanetSignificationBean> list = new KpKundliCalculation(desktopHoro, constantHindi)
 					.getKPPlanetSignificationData();
 			populatePlanetSignificatorTable(xaxis, y + 230, list);
 		} catch (Exception e) {
@@ -2227,7 +2231,8 @@ public class PDFGenerateServiceImpl implements PDFGenerateService {
 			float[] xaxis = { x + 10, x + 40 };
 			float[] xaxis1 = { x + 5, x + 40 };
 			printHeading(xaxis1, pageHeight - 355, constantHindi.bhavSignificatorHeading);
-			ArrayList<HouseSignificatorsBean> list = new KpKundliCalculation(desktopHoro).getKPHouseSignificatorsData();
+			ArrayList<HouseSignificatorsBean> list = new KpKundliCalculation(desktopHoro, constantHindi)
+					.getKPHouseSignificatorsData();
 			populateHouseSignificatorTable(xaxis, y + 305, list);
 
 		} catch (Exception e) {
@@ -2309,7 +2314,8 @@ public class PDFGenerateServiceImpl implements PDFGenerateService {
 			points.add(new AxisPoint(x + 165, y, x + 165, y + 200));
 			drawShape.drawColumn(points);
 			float[] xaxis = { x + 10, x + 170 };
-			ArrayList<KpRulingPlanetBean> list = new KpRulingPlanetCalculation(desktopHoro).getKPRulingPlanetData();
+			ArrayList<KpRulingPlanetBean> list = new KpRulingPlanetCalculation(desktopHoro, constantHindi)
+					.getKPRulingPlanetData();
 			populatRulingPlanetTable(xaxis, y + 180, list);
 		} catch (Exception e) {
 
@@ -2341,7 +2347,8 @@ public class PDFGenerateServiceImpl implements PDFGenerateService {
 			points.add(new AxisPoint(x + 165, y, x + 165, y + 125));
 			drawShape.drawColumn(points);
 			float[] xaxis = { x + 10, x + 170 };
-			ArrayList<KpRulingPlanetBean> list = new KpRulingPlanetCalculation(desktopHoro).getKPMiscData();
+			ArrayList<KpRulingPlanetBean> list = new KpRulingPlanetCalculation(desktopHoro, constantHindi)
+					.getKPMiscData();
 			populateMiscTable(xaxis, y + 105, list);
 
 		} catch (Exception e) {
@@ -2387,7 +2394,8 @@ public class PDFGenerateServiceImpl implements PDFGenerateService {
 			drawShape.drawColumn(points);
 			float[] xaxis = { x + 10, x + 10 + w / 3, x + 10 + 2 * w / 3 };
 			printHeading(xaxis, pageHeight - 75, constantHindi.nakshNadiHeading);
-			ArrayList<KPNakshatraNadiBean> list = new KpNakshtraNadiCalculation(desktopHoro).getNakshtraNadiData();
+			ArrayList<KPNakshatraNadiBean> list = new KpNakshtraNadiCalculation(desktopHoro, constantHindi)
+					.getNakshtraNadiData();
 			populateNakshNadiTable(xaxis, y + 180, list);
 		} catch (Exception e) {
 			System.out.println(e.getMessage());
@@ -2467,7 +2475,8 @@ public class PDFGenerateServiceImpl implements PDFGenerateService {
 			drawShape.drawColumn(points);
 			float[] xaxis = { x + 5, x + 40, x + 30 + w / 4 + 10, x + 30 + 2 * w / 4 + 10, x + 30 + 3 * w / 4 + 10 };
 			printHeading(xaxis, pageHeight - 595, constantHindi.cusperInterLinksSubHeading);
-			ArrayList<KPCilSubSubBean> list = new KpCilSubSubCalculation(desktopHoro).getKPCilSubSubData();
+			ArrayList<KPCilSubSubBean> list = new KpCilSubSubCalculation(desktopHoro, constantHindi)
+					.getKPCilSubSubData();
 			populateCILSubSubTable(xaxis, y + 180, list);
 		} catch (Exception e) {
 
@@ -2562,7 +2571,7 @@ public class PDFGenerateServiceImpl implements PDFGenerateService {
 		float[] y = { startY + 90, startY + 132, startY + 122, startY + 80, startY + 40, startY + 30, startY + 70,
 				startY + 30, startY + 40, startY + 80, startY + 122, startY + 132 };
 		Calendar calendar = Calendar.getInstance();
-		int[] planetArray = new VarshfalCalculation().getVarshfalKundliPlanetsRashiArray(birthDetailBean,
+		int[] planetArray = new VarshfalCalculation(constantHindi).getVarshfalKundliPlanetsRashiArray(birthDetailBean,
 				calendar.get(Calendar.YEAR), 1);
 		drawRashiInBhav(x, y, planetArray[12]);
 		printPlanetsInHouse(startX, startY, planetArray, planetArray[12]);
@@ -2587,8 +2596,8 @@ public class PDFGenerateServiceImpl implements PDFGenerateService {
 		float[] xaxis = { x + 10, x + 60, x + 130, x + 230, x + 310 };
 		printHeading(xaxis, pageHeight - 275f, constantHindi.varshfalPlanetPosHeading);
 		Calendar calendar = Calendar.getInstance();
-		ArrayList<VarshfalPlanetData> list = new VarshfalCalculation().getVarshfalPlanetsData(birthDetailBean,
-				calendar.get(Calendar.YEAR), 1);
+		ArrayList<VarshfalPlanetData> list = new VarshfalCalculation(constantHindi)
+				.getVarshfalPlanetsData(birthDetailBean, calendar.get(Calendar.YEAR), 1);
 		populateVarshfalPlanetTable(xaxis, y + 325, list);
 	}
 
@@ -2627,7 +2636,7 @@ public class PDFGenerateServiceImpl implements PDFGenerateService {
 
 	void printVrashfalPridiction(PDDocument document) throws Exception {
 		float x = 20;
-		VarshfalCalculation varshfalCalculation = new VarshfalCalculation();
+		VarshfalCalculation varshfalCalculation = new VarshfalCalculation(constantHindi);
 		Calendar calendar = Calendar.getInstance();
 		int yearCount = calendar.get(Calendar.YEAR) - Integer.parseInt(birthDetailBean.getDateTimeBean().getYear());
 		int munthBhav = varshfalCalculation.getMunthaBhav(birthDetailBean, calendar.get(Calendar.YEAR), yearCount);
@@ -2832,7 +2841,7 @@ public class PDFGenerateServiceImpl implements PDFGenerateService {
 		ty = pageHeight - 75;
 		float vx = 25;
 		float vy = pageHeight - 85;
-		calculation = new DashaCalculation(birthDetailBean, desktopHoro);
+		calculation = new DashaCalculation(birthDetailBean, desktopHoro, constantHindi);
 		ArrayList<DasaBean> list = calculation.getVimDasaFormmattedData();
 		int selectedVimPlanet = 0;
 		for (int i = 0; i < list.size(); i++) {

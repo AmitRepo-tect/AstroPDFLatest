@@ -1,48 +1,37 @@
 package com.sunastrix.astropdf.pages;
 
 import java.awt.Color;
-import java.awt.geom.AffineTransform;
-import java.awt.geom.Rectangle2D;
-import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
-
-import org.apache.batik.anim.dom.SAXSVGDocumentFactory;
-import org.apache.batik.bridge.BridgeContext;
-import org.apache.batik.bridge.DocumentLoader;
-import org.apache.batik.bridge.GVTBuilder;
-import org.apache.batik.bridge.UserAgentAdapter;
-import org.apache.batik.gvt.GraphicsNode;
-import org.apache.batik.util.XMLResourceDescriptor;
 import org.apache.pdfbox.pdmodel.PDDocument;
 import org.apache.pdfbox.pdmodel.PDPage;
 import org.apache.pdfbox.pdmodel.PDPageContentStream;
 import org.apache.pdfbox.pdmodel.common.PDRectangle;
 import org.apache.pdfbox.pdmodel.font.PDType0Font;
-import org.apache.pdfbox.pdmodel.graphics.form.PDFormXObject;
-import org.apache.pdfbox.util.Matrix;
-import org.w3c.dom.svg.SVGDocument;
-
 import com.sunastrix.astroganitlib.horo.DesktopHoroNew;
 import com.sunastrix.astropdf.calculation.GhatakAndFavorableCalculation;
-import com.sunastrix.astropdf.calculation.KpRulingPlanetCalculation;
 import com.sunastrix.astropdf.model.FavourablePointBean;
 import com.sunastrix.astropdf.model.GhatChakarBean;
-import com.sunastrix.astropdf.model.KpRulingPlanetBean;
 import com.sunastrix.astropdf.model.PageInfo;
 import com.sunastrix.astropdf.service_impl.PDFGenerateColorServiceImpl;
-import com.sunastrix.astropdf.util.DrawShape;
-
-import de.rototor.pdfbox.graphics2d.PdfBoxGraphics2D;
+import com.sunastrix.astropdf.util.Constant;
 
 public class GhatakAndFavourablePage extends BasePage {
 	Color[] colors = { new Color(0, 145, 75), new Color(20, 145, 205), new Color(105, 45, 190), new Color(225, 125, 10),
 			new Color(0, 145, 75), new Color(20, 145, 205), new Color(105, 45, 190), new Color(225, 125, 10),
 			new Color(0, 145, 75), new Color(20, 145, 205), new Color(105, 45, 190), new Color(225, 125, 10) };
 
-	public GhatakAndFavourablePage(DesktopHoroNew desktopHoro) {
+	public GhatakAndFavourablePage(DesktopHoroNew desktopHoro, Constant constant, String langCode) {
 		this.desktopHoro = desktopHoro;
+		this.constant = constant;
+		this.langCode = langCode;
+		if (!langCode.equals("0")) {
+			headingFontSize = 18f;
+			subHeadingFontSize = 12f;
+			labelFontSize = 11f;
+			valueFontSize = 11f;
+		}
 	}
 
 	public PageInfo drawPage(PDDocument document, PDType0Font poppinsRegularFont, PDType0Font krutiDevRegularFont) {
@@ -53,10 +42,9 @@ public class GhatakAndFavourablePage extends BasePage {
 		PDFGenerateColorServiceImpl.pageNo++;
 		PDPage page = new PDPage(PDRectangle.A4);
 		pageInfo.setPage(page);
-		pageInfo.setPageTitle("vuqdwy vkSj ?kkrd vad");
+		pageInfo.setPageTitle(constant.getFavourableAndGhatakPoint());
 		pageInfo.setStartPageNo(PDFGenerateColorServiceImpl.pageNo);
 		document.addPage(page);
-		float cornerSize = 30f;
 		pageWidth = page.getMediaBox().getWidth();
 		pageHeight = page.getMediaBox().getHeight();
 
@@ -66,20 +54,14 @@ public class GhatakAndFavourablePage extends BasePage {
 			drawShape.initialize(pageHeight, pageWidth, document, cs);
 			drawColorShape.initialize(pageHeight, pageWidth, document, cs);
 			drawPageBorder(document, page);
-			byte[] svgBytes = getClass().getResourceAsStream("/images/corner_left_top.svg").readAllBytes();
-			float margin = 15f;
-			drawColorShape.drawSvg(svgBytes, margin, pageHeight - margin - cornerSize, cornerSize, cornerSize, 0);
-			drawColorShape.drawSvg(svgBytes, pageWidth - margin - cornerSize, pageHeight - margin - cornerSize,
-					cornerSize, cornerSize, 1);
-			drawColorShape.drawSvg(svgBytes, pageWidth - margin - cornerSize, margin, cornerSize, cornerSize, 2);
-			drawColorShape.drawSvg(svgBytes, margin, margin, cornerSize, cornerSize, 3);
-			drawHeader(pageWidth, pageHeight, krutiDevRegularFont, "vuqdwy vkSj ?kkrd vad");
+			drawCornerImages();
+			drawHeader1(pageWidth, pageHeight, krutiDevRegularFont, constant.getFavourableAndGhatakPoint(),
+					headingFontSize);
 
-			float favX = 40f;
+			float favX = 35f;
 			float favY = 475f;
-			float favWidth = 514f;
+			float favWidth = pageWidth - 70;
 			float favHeight = 230f;
-
 			float bgX = favX - 10f;
 			float bgY = favY - 10f;
 			float bgWidth = favWidth + 19f;
@@ -88,10 +70,16 @@ public class GhatakAndFavourablePage extends BasePage {
 			float headWidth = 170f;
 			float headHeight = 26f;
 			float headMargin = 13.2f;
-			drawBgWithHeader(bgX, bgY, bgWidth, bgHeight, headWidth, headHeight, headMargin, "?kVd¼v'kqHk½", 14);
+			drawBgWithHeader(bgX, bgY, bgWidth, bgHeight, headWidth, headHeight, headMargin, constant.getGhatakPoint(),
+					(int) subHeadingFontSize);
 			// ITEMS
-			GhatChakarBean ghatChakarBean = new GhatakAndFavorableCalculation(desktopHoro).getGhatChakarData();
-			String[] labels = constantHindi.ghatakLabels;
+			GhatChakarBean ghatChakarBean;
+			if (langCode.equals("0")) {
+				ghatChakarBean = new GhatakAndFavorableCalculation(desktopHoro).getGhatChakarDataHi();
+			} else {
+				ghatChakarBean = new GhatakAndFavorableCalculation(desktopHoro).getGhatChakarDataEn();
+			}
+			String[] labels = constant.getGhatakLabels();
 
 			String[] values = { ghatChakarBean.getDay(), ghatChakarBean.getKaran(), ghatChakarBean.getLagna(),
 					ghatChakarBean.getMonth(), ghatChakarBean.getNakshtra(), ghatChakarBean.getPahar(),
@@ -99,25 +87,19 @@ public class GhatakAndFavourablePage extends BasePage {
 					ghatChakarBean.getPlanet() };
 			drawFavourableItems(krutiDevRegularFont, favX, favY, favWidth, favHeight, labels, values);
 
-			favX = 40f;
 			favY = 175f;
-			favWidth = 514f;
-			favHeight = 230f;
-
-			bgX = favX - 10f;
 			bgY = favY - 10f;
-			bgWidth = favWidth + 19f;
-			bgHeight = favHeight + 37f;
 
-			headWidth = 170f;
-			headHeight = 26f;
-			headMargin = 13.2f;
-			drawBgWithHeader(bgX, bgY, bgWidth, bgHeight, headWidth, headHeight, headMargin, "vuqdwy fcanq", 14);
+			drawBgWithHeader(bgX, bgY, bgWidth, bgHeight, headWidth, headHeight, headMargin,
+					constant.getFavourablePoint(), (int) subHeadingFontSize);
 			// ITEMS
-			FavourablePointBean favourablePointBean = new GhatakAndFavorableCalculation(desktopHoro)
-					.getFavourableData();
-			System.out.println("favourablePointBean" + favourablePointBean.getFriendlySigns());
-			labels = constantHindi.favourableLabels;
+			FavourablePointBean favourablePointBean;
+			if (langCode.equals("0")) {
+				favourablePointBean = new GhatakAndFavorableCalculation(desktopHoro).getFavourableDataHi();
+			} else {
+				favourablePointBean = new GhatakAndFavorableCalculation(desktopHoro).getFavourableDataEn();
+			}
+			labels = constant.getFavourableLabels();
 
 			String[] fvalues = { favourablePointBean.getLuckyNumbers(), favourablePointBean.getGoodNumbers(),
 					favourablePointBean.getGoodYears(), favourablePointBean.getLuckyDays(),
@@ -158,48 +140,6 @@ public class GhatakAndFavourablePage extends BasePage {
 
 	}
 
-	private void drawFavourableCard1(PDType0Font font, float x, float y, float width, float height, String label,
-			String value, Color accentColor) throws IOException {
-
-		// 1. BACKGROUND
-
-		drawFavourableItemBackground(x, y, width, height, accentColor);
-
-		// 2. VALUE
-
-		String[] valueLines = value.split("\n");
-
-		float valueFontSize = 18f;
-		float lineHeight = 12f;
-
-		float valueY = y + height - 23f;
-
-		for (String line : valueLines) {
-
-			if (line.contains("1")) {
-				font = poppinsRegularFont;
-				valueFontSize = 12;
-			} else {
-				font = krutiDevRegularFont;
-				valueFontSize = 16;
-			}
-			float textWidth = font.getStringWidth(line) / 1000f * valueFontSize;
-
-			float textX = x + (width - textWidth) / 2f;
-
-			drawColorShape.drawCenteredBoldText(textX, width, valueY, line, (int) valueFontSize, font, accentColor);
-			valueY -= lineHeight;
-		}
-
-		// 3. LABEL
-		font = krutiDevRegularFont;
-		float labelFontSize = 12f;
-		float labelWidth = font.getStringWidth(label) / 1000f * labelFontSize;
-		float labelX = x + (width - labelWidth) / 2f;
-		float labelY = y + 12f;
-		drawColorShape.drawText(labelX, labelY, label, font, labelFontSize, Color.BLACK);
-	}
-
 	private void drawFavourableCard(PDType0Font font, float x, float y, float width, float height, String label,
 			String value, Color accentColor) throws IOException {
 
@@ -210,7 +150,7 @@ public class GhatakAndFavourablePage extends BasePage {
 		// 2. VALUE
 		// ---------------------------------------------------------
 
-		float valueFontSize = 16f;
+		// float valueFontSize = 16f;
 		float lineHeight = 19f;
 
 		float textPadding = 8f;
@@ -224,22 +164,20 @@ public class GhatakAndFavourablePage extends BasePage {
 		for (String line : valueLines) {
 
 			PDType0Font currentFont;
-			float currentFontSize;
+			// float currentFontSize;
 
-			if (line.matches("[0-9.\\- /]+")) {
-				currentFont = poppinsRegularFont;
-				currentFontSize = 12f;
-			} else {
-				currentFont = krutiDevRegularFont;
-				currentFontSize = 16f;
-			}
+			/*
+			 * if (line.matches("[0-9.\\- /]+")) { currentFont = poppinsRegularFont;
+			 * currentFontSize = 12f; } else { currentFont = krutiDevRegularFont;
+			 * currentFontSize = 16f; }
+			 */
 
-			float textWidth = currentFont.getStringWidth(line) / 1000f * currentFontSize;
+			float textWidth = krutiDevRegularFont.getStringWidth(line) / 1000f * valueFontSize;
 
 			// Center text inside card
 			float textX = x + (width - textWidth) / 2f;
 
-			drawColorShape.drawCenteredBoldText(x, width, valueY, line, (int) currentFontSize, currentFont,
+			drawColorShape.drawCenteredBoldText(x, width, valueY, line, (int) valueFontSize, krutiDevRegularFont,
 					accentColor);
 
 			valueY -= lineHeight;
@@ -251,7 +189,7 @@ public class GhatakAndFavourablePage extends BasePage {
 
 		font = krutiDevRegularFont;
 
-		float labelFontSize = 14f;
+		// float labelFontSize = 14f;
 
 		float labelWidth = font.getStringWidth(label) / 1000f * labelFontSize;
 

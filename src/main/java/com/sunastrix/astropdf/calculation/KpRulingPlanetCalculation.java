@@ -4,9 +4,9 @@ import java.util.ArrayList;
 
 import com.sunastrix.astroganitlib.horo.DesktopHoroNew;
 import com.sunastrix.astropdf.model.KpRulingPlanetBean;
+import com.sunastrix.astropdf.util.Constant;
 import com.sunastrix.astropdf.util.ConstantHindi;
 import com.sunastrix.astropdf.util.KpConstants;
-
 
 public class KpRulingPlanetCalculation {
 	DesktopHoroNew desktopHoro;
@@ -14,10 +14,11 @@ public class KpRulingPlanetCalculation {
 	private double[] planetDegree;
 	private double[] kpCuspDegree;
 	private double fortuna;
+	private Constant constant;
 
-	public KpRulingPlanetCalculation(DesktopHoroNew desktopHoro) {
+	public KpRulingPlanetCalculation(DesktopHoroNew desktopHoro, Constant constant) {
 		this.desktopHoro = desktopHoro;
-
+		this.constant = constant;
 	}
 
 	public ArrayList<KpRulingPlanetBean> getKPRulingPlanetData() {
@@ -122,10 +123,10 @@ public class KpRulingPlanetCalculation {
 	ArrayList<KpRulingPlanetBean> getRulingPlanetData() {
 		// _OutKpRulingPlanets.setBirthDayLord(obj.getDayLord())
 		ArrayList<KpRulingPlanetBean> rulingPlanetList = new ArrayList<KpRulingPlanetBean>();
-		ConstantHindi constantHindi = new ConstantHindi();
-		String[] rashiNameList = constantHindi.rasiLordFullNameList;
-		String[] naksLordNameList = constantHindi.nakshatraLordFullNameList;
-		String[] labelList = constantHindi.kpRulingPlanetsLabelList;
+		// ConstantHindi constantHindi = new ConstantHindi();
+		String[] rashiNameList = constant.getRasiLordFullNameList();
+		String[] naksLordNameList = constant.getNakshatraLordFullNameList();
+		String[] labelList = constant.getKpRulingPlanetsLabelList();
 		rulingPlanetList.add(new KpRulingPlanetBean(labelList[0], ""));
 		rulingPlanetList.add(new KpRulingPlanetBean(labelList[1], rashiNameList[getRasiNumber(planetDegree[12])]));
 		rulingPlanetList
@@ -141,14 +142,14 @@ public class KpRulingPlanetCalculation {
 	}
 
 	ArrayList<KpRulingPlanetBean> getMiscData() {
-		ConstantHindi constantHindi = new ConstantHindi();
-		String degSign = constantHindi.degSymbol;
-		String minSign = constantHindi.minSymbol;
-		String secSign = constantHindi.secSymbol;
+		// ConstantHindi constantHindi = new ConstantHindi();
+		String degSign = constant.getDegSymbol();
+		String minSign = constant.getMinSymbol();
+		String secSign = constant.getSecSymbol();
 		ArrayList<KpRulingPlanetBean> rulingPlanetList = new ArrayList<KpRulingPlanetBean>();
-		String[] rashiNameList = constantHindi.rasiLordFullNameList;
-		String[] naksLordNameList = constantHindi.nakshatraLordFullNameList;
-		String[] labelList = constantHindi.kpMiscLabelList;
+		String[] rashiNameList = constant.getRasiLordFullNameList();
+		String[] naksLordNameList = constant.getNakshatraLordFullNameList();
+		String[] labelList = constant.getKpMiscLabelList();
 
 		rulingPlanetList.add(new KpRulingPlanetBean(labelList[0], rashiNameList[getRasiNumber(fortuna)]));
 		rulingPlanetList.add(

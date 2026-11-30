@@ -16,6 +16,7 @@ import com.sunastrix.astropdf.model.MunthaDesc;
 import com.sunastrix.astropdf.model.Prediction;
 import com.sunastrix.astropdf.model.VarshfalDashaBean;
 import com.sunastrix.astropdf.model.VarshfalPlanetData;
+import com.sunastrix.astropdf.util.Constant;
 import com.sunastrix.astropdf.util.ConstantHindi;
 import com.sunastrix.astropdf.util.Utility;
 
@@ -28,10 +29,11 @@ public class VarshfalCalculation {
 	Utility utility = new Utility();
 
 	String[] monthNames;
+	private Constant constant;
 
-	public VarshfalCalculation() {
-		ConstantHindi constantHindi = new ConstantHindi();
-		monthNames = constantHindi.monthShortName;
+	public VarshfalCalculation(Constant constant) {
+		this.constant = constant;
+		monthNames = constant.getMonthShortName();
 	}
 
 	public DesktopHoroNew getDesktopHoro(BirthDetailBean birthDetailBean) {
@@ -126,12 +128,12 @@ public class VarshfalCalculation {
 	ArrayList<VarshfalPlanetData> getPlanetsData(
 
 			double[] planetDegree) {
-		ConstantHindi constantHindi = new ConstantHindi();
+		// ConstantHindi constantHindi = new ConstantHindi();
 		String degSign = "°";
 		String minSign = "'";
 		String secSign = "\"";
-		String[] plaName = constantHindi.plaAndLagnaNames;
-		String[] sign = constantHindi.rashiName;
+		String[] plaName = constant.getPlaAndLagnaNames();
+		String[] sign = constant.getRashiName();
 		ArrayList<VarshfalPlanetData> arrayList = new ArrayList<VarshfalPlanetData>();
 		for (int i = 0; i <= 12; i++) {
 			arrayList.add(new VarshfalPlanetData(plaName[i], sign[getRasiNumber(planetDegree[i])],
@@ -206,7 +208,7 @@ public class VarshfalCalculation {
 
 			String startTime;
 			if (i == 0) {
-				startTime = startDay + " " + monthNames[Integer.parseInt(startMonth)-1] + "] " + startYear;
+				startTime = startDay + " " + monthNames[Integer.parseInt(startMonth) - 1] + "] " + startYear;
 			} else {
 				startTime = dateArray[i - 1];
 			}

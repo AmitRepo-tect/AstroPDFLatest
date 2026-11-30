@@ -14,18 +14,26 @@ import com.sunastrix.astroganitlib.horo.DesktopHoroNew;
 import com.sunastrix.astropdf.calculation.KpRulingPlanetCalculation;
 import com.sunastrix.astropdf.model.KpRulingPlanetBean;
 import com.sunastrix.astropdf.model.PageInfo;
+import com.sunastrix.astropdf.util.Constant;
 
 public class KpRulingPage extends BasePage {
 	Color[] colors = { new Color(0, 145, 75), new Color(20, 145, 205), new Color(105, 45, 190), new Color(225, 125, 10),
 			new Color(0, 145, 75), new Color(20, 145, 205), new Color(105, 45, 190), new Color(225, 125, 10),
 			new Color(0, 145, 75), new Color(20, 145, 205), new Color(105, 45, 190), new Color(225, 125, 10) };
 
-	public KpRulingPage(DesktopHoroNew desktopHoro) {
+	public KpRulingPage(DesktopHoroNew desktopHoro, Constant constant, String langCode) {
 		this.desktopHoro = desktopHoro;
+		this.constant = constant;
+		if (!langCode.equals("0")) {
+			headingFontSize = 18f;
+			subHeadingFontSize = 12f;
+			labelFontSize = 11f;
+			valueFontSize = 11f;
+		}
 	}
 
 	public PageInfo drawPage(PDDocument document, PDType0Font poppinsRegularFont, PDType0Font krutiDevRegularFont) {
-		String pageHeading = "'kkld xzg vkSj vU;";
+		String pageHeading = constant.getRulingPlanetsAndOthers();
 		this.document = document;
 		this.poppinsRegularFont = poppinsRegularFont;
 		this.krutiDevRegularFont = krutiDevRegularFont;
@@ -38,7 +46,7 @@ public class KpRulingPage extends BasePage {
 			drawColorShape.initialize(pageHeight, pageWidth, document, cs);
 			drawPageBorder(document, pageDetail.getPage());
 			drawCornerImages();
-			drawHeader(pageWidth, pageHeight, krutiDevRegularFont, pageHeading);
+			drawHeader1(pageWidth, pageHeight, krutiDevRegularFont, pageHeading, headingFontSize);
 
 			float favX = 40f;
 			float favY = 550f;
@@ -53,9 +61,10 @@ public class KpRulingPage extends BasePage {
 			float headWidth = 170f;
 			float headHeight = 26f;
 			float headMargin = 13.2f;
-			drawBgWithHeader(bgX, bgY, bgWidth, bgHeight, headWidth, headHeight, headMargin, "'kkld xzg", 14);
+			drawBgWithHeader(bgX, bgY, bgWidth, bgHeight, headWidth, headHeight, headMargin,
+					constant.getRulingPlanets(), (int) subHeadingFontSize);
 			// ITEMS
-			ArrayList<KpRulingPlanetBean> rulingList = new KpRulingPlanetCalculation(desktopHoro)
+			ArrayList<KpRulingPlanetBean> rulingList = new KpRulingPlanetCalculation(desktopHoro, constant)
 					.getKPRulingPlanetData();
 			drawFavourableItems(krutiDevRegularFont, favX, favY, favWidth, favHeight, rulingList);
 
@@ -72,9 +81,11 @@ public class KpRulingPage extends BasePage {
 			headWidth = 170f;
 			headHeight = 26f;
 			headMargin = 13.2f;
-			drawBgWithHeader(bgX, bgY, bgWidth, bgHeight, headWidth, headHeight, headMargin, "vU;", 14);
+			drawBgWithHeader(bgX, bgY, bgWidth, bgHeight, headWidth, headHeight, headMargin, constant.getothers(),
+					(int) subHeadingFontSize);
 			// ITEMS
-			ArrayList<KpRulingPlanetBean> miscList = new KpRulingPlanetCalculation(desktopHoro).getKPMiscData();
+			ArrayList<KpRulingPlanetBean> miscList = new KpRulingPlanetCalculation(desktopHoro, constant)
+					.getKPMiscData();
 			drawFavourableItems(krutiDevRegularFont, favX, favY, favWidth, favHeight, miscList);
 			drawFooter(poppinsRegularFont, poppinsRegularFont, 0);
 
@@ -119,7 +130,7 @@ public class KpRulingPage extends BasePage {
 
 		String[] valueLines = value.split("\n");
 
-		float valueFontSize = 18f;
+		// float valueFontSize = 18f;
 		float lineHeight = 12f;
 
 		float valueY = y + height - 23f;
@@ -128,25 +139,26 @@ public class KpRulingPage extends BasePage {
 
 			if (line.contains("°")) {
 				font = poppinsRegularFont;
-				valueFontSize = 12;
+				//valueFontSize = 12;
 			} else {
 				font = krutiDevRegularFont;
-				valueFontSize = 16;
+				//valueFontSize = 16;
 			}
 			float textWidth = font.getStringWidth(line) / 1000f * valueFontSize;
 
 			float textX = x + (width - textWidth) / 2f;
-			drawColorShape.drawText(textX, valueY, line, font, valueFontSize, accentColor);
+			drawColorShape.drawCenteredBoldText(x, width, valueY, line, (int) valueFontSize, krutiDevRegularFont,
+					accentColor);
 			valueY -= lineHeight;
 		}
 
 		// 3. LABEL
 		font = krutiDevRegularFont;
-		float labelFontSize = 12f;
+		// float labelFontSize = 12f;
 		float labelWidth = font.getStringWidth(label) / 1000f * labelFontSize;
 		float labelX = x + (width - labelWidth) / 2f;
 		float labelY = y + 12f;
-		drawColorShape.drawText(labelX, labelY, label, font, labelFontSize, Color.BLACK);
+		drawColorShape.drawText(labelX, labelY, label, font, labelFontSize, new Color(180, 173, 11));
 	}
 
 	private void drawFavourableItems(PDType0Font font, float sectionX, float sectionY, float sectionWidth,

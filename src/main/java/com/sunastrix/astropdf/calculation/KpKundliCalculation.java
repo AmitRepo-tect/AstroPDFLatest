@@ -8,15 +8,18 @@ import com.sunastrix.astroganitlib.horo.DesktopHoroNew;
 import com.sunastrix.astropdf.model.BasicKundliPlanetSubData;
 import com.sunastrix.astropdf.model.HouseSignificatorsBean;
 import com.sunastrix.astropdf.model.PlanetSignificationBean;
+import com.sunastrix.astropdf.util.Constant;
 import com.sunastrix.astropdf.util.ConstantHindi;
 
 
 
 public class KpKundliCalculation {
 	DesktopHoroNew desktopHoro;
+	Constant constant;
 
-	public KpKundliCalculation(DesktopHoroNew desktopHoro) {
+	public KpKundliCalculation(DesktopHoroNew desktopHoro,Constant constant) {
 		this.desktopHoro = desktopHoro;
+		this.constant=constant;
 	}
 
 	private double[] getPlanetDegreeArray() {
@@ -117,9 +120,9 @@ public class KpKundliCalculation {
 	}
 
 	public ArrayList<PlanetSignificationBean> getKPPlanetSignificationData() {
-		ConstantHindi constantHindi = new ConstantHindi();
+		//ConstantHindi constantHindi = new ConstantHindi();
 		ArrayList<PlanetSignificationBean> plaSigList = new ArrayList<PlanetSignificationBean>();
-		String[] planetName = constantHindi.planetName;
+		String[] planetName = constant.getPlanetName();
 		plaSigList.add(new PlanetSignificationBean(planetName[0], removeZeroFromPlanetSignificationStr(
 				convertIntArrayToString(desktopHoro.getKPPlanetSignification(1)))));
 		plaSigList.add(new PlanetSignificationBean(planetName[1], removeZeroFromPlanetSignificationStr(
@@ -142,8 +145,8 @@ public class KpKundliCalculation {
 	}
 
 	public ArrayList<HouseSignificatorsBean> getKPHouseSignificatorsData() {
-		ConstantHindi constantHindi = new ConstantHindi();
-		String[] planetName = constantHindi.plaNameShort;
+		//ConstantHindi constantHindi = new ConstantHindi();
+		String[] planetName = constant.getPlaNameShort();
 		ArrayList<HouseSignificatorsBean> houseSignificatorList = new ArrayList<>();
 		String[] strTempArr = new String[9];
 		String[] bhavArr = new String[] { "", "", "", "", "", "", "", "", "", "", "", "" };
@@ -174,7 +177,7 @@ public class KpKundliCalculation {
 					for (String s : tArray) {
 						int houseNumber = Integer.parseInt(s.trim());
 						if (houseNumber >= 1 && houseNumber <= 12)
-							bhavArr[houseNumber - 1] += planetName[j] + "]";
+							bhavArr[houseNumber - 1] += planetName[j] + constant.getComma();
 					}
 				}
 			}
@@ -191,14 +194,14 @@ public class KpKundliCalculation {
 	}
 
 	public ArrayList<BasicKundliPlanetSubData> getKPPlanetsData() {
-		ConstantHindi constantHindi = new ConstantHindi();
+		//ConstantHindi constantHindi = new ConstantHindi();
 		double[] plaDeg = getKPPlanetDegreeArray(); // Implement this function
-		String degSign = constantHindi.degSymbol;
-		String minSign = constantHindi.minSymbol;
-		String secSign = constantHindi.secSymbol;
-		String[] plaName = constantHindi.planetAndLagnaNameList;
-		String[] rashiLord = constantHindi.rasiLordShortNameList;
-		String[] nakshLord = constantHindi.nakLordShortNameList;
+		String degSign = constant.getDegSymbol();
+		String minSign = constant.getMinSymbol();
+		String secSign = constant.getSecSymbol();
+		String[] plaName = constant.getPlanetAndLagnaNameList();
+		String[] rashiLord = constant.getRasiLordShortNameList();
+		String[] nakshLord = constant.getNakLordShortNameList();
 
 		ArrayList<BasicKundliPlanetSubData> arrayList = new ArrayList<>();
 
@@ -218,14 +221,14 @@ public class KpKundliCalculation {
 	}
 
 	public ArrayList<BasicKundliPlanetSubData> getKPCuspData() {
-		ConstantHindi constantHindi = new ConstantHindi();
+		//ConstantHindi constantHindi = new ConstantHindi();
 		double[] plaDeg = getKpDegreeArray();
-		String degSign = constantHindi.degSymbol;
-		String minSign = constantHindi.minSymbol;
-		String secSign = constantHindi.secSymbol;
-		String[] plaName = constantHindi.planetAndLagnaNameList;
-		String[] rashiLord = constantHindi.rasiLordShortNameList;
-		String[] nakshLord = constantHindi.nakLordShortNameList;
+		String degSign = constant.getDegSymbol();
+		String minSign = constant.getMinSymbol();
+		String secSign = constant.getSecSymbol();
+		String[] plaName = constant.getPlanetAndLagnaNameList();
+		String[] rashiLord = constant.getRasiLordShortNameList();
+		String[] nakshLord = constant.getNakLordShortNameList();
 
 		ArrayList<BasicKundliPlanetSubData> arrayList = new ArrayList<>();
 

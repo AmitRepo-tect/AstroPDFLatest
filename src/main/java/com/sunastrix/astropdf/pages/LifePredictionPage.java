@@ -19,6 +19,7 @@ import com.sunastrix.astropdf.model.LifePredictionModel;
 import com.sunastrix.astropdf.model.PageInfo;
 import com.sunastrix.astropdf.model.PersonalityPrediction;
 import com.sunastrix.astropdf.service_impl.PDFGenerateColorServiceImpl;
+import com.sunastrix.astropdf.util.Constant;
 import com.sunastrix.astropdf.util.ConstantHindi;
 
 public class LifePredictionPage extends BasePage {
@@ -67,9 +68,10 @@ public class LifePredictionPage extends BasePage {
 	String munthaDesc;
 	int munthaBhav;
 
-	public LifePredictionPage(DesktopHoroNew desktopHoro, BirthDetailBean birthDetailBean) {
+	public LifePredictionPage(DesktopHoroNew desktopHoro, BirthDetailBean birthDetailBean, Constant constant) {
 		this.desktopHoro = desktopHoro;
 		this.birthDetailBean = birthDetailBean;
+		this.constant = constant;
 		LifePredictionCalculation calculation = new LifePredictionCalculation(desktopHoro);
 		ArrayList<LifePredictionModel> list = calculation.getLifePrediction();
 		String[] heading = ConstantHindi.lifePredictionHeading;

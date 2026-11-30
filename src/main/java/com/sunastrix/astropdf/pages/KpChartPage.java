@@ -14,19 +14,31 @@ import com.sunastrix.astroganitlib.horo.DesktopHoroNew;
 import com.sunastrix.astropdf.calculation.PlanetAndSunPlanetPositionCalculation;
 import com.sunastrix.astropdf.model.BasicPlanetDataModel;
 import com.sunastrix.astropdf.model.PageInfo;
+import com.sunastrix.astropdf.util.Constant;
 
 public class KpChartPage extends BasePage {
-	Color[] planetColors = { new Color(230, 30, 70), new Color(200, 30, 160), new Color(230, 110, 0),
-			new Color(0, 90, 210), new Color(220, 30, 30), new Color(0, 150, 150), new Color(210, 130, 0),
-			new Color(50, 60, 200), new Color(0, 135, 60), new Color(140, 40, 190), new Color(180, 80, 0),
-			new Color(0, 130, 190), new Color(200, 40, 90) };
+	/*
+	 * Color[] planetColors = { new Color(230, 30, 70), new Color(200, 30, 160), new
+	 * Color(230, 110, 0), new Color(0, 90, 210), new Color(220, 30, 30), new
+	 * Color(0, 150, 150), new Color(210, 130, 0), new Color(50, 60, 200), new
+	 * Color(0, 135, 60), new Color(140, 40, 190), new Color(180, 80, 0), new
+	 * Color(0, 130, 190), new Color(200, 40, 90) };
+	 */
 
-	public KpChartPage(DesktopHoroNew desktopHoro) {
+	public KpChartPage(DesktopHoroNew desktopHoro, Constant constant, String langCode) {
 		this.desktopHoro = desktopHoro;
+		this.constant = constant;
+		if (!langCode.equals("0")) {
+			headingFontSize = 18f;
+			subHeadingFontSize = 12f;
+			tableHeadingFontSize = 13f;
+			tableContentFontSize = 12f;
+
+		}
 	}
 
 	public PageInfo drawPage(PDDocument document, PDType0Font poppinsRegularFont, PDType0Font krutiDevRegularFont) {
-		String pageHeading = "dsih pkVZ vkSj xzg fLFkfr";
+		String pageHeading = constant.getKpChartAndPlanetPos();
 		this.document = document;
 		this.poppinsRegularFont = poppinsRegularFont;
 		this.krutiDevRegularFont = krutiDevRegularFont;
@@ -39,7 +51,7 @@ public class KpChartPage extends BasePage {
 			drawColorShape.initialize(pageHeight, pageWidth, document, cs);
 			drawPageBorder(document, pageDetail.getPage());
 			drawCornerImages();
-			drawHeader(pageWidth, pageHeight, krutiDevRegularFont, pageHeading);
+			drawHeader1(pageWidth, pageHeight, krutiDevRegularFont, pageHeading, headingFontSize);
 			// Draw Basic Details
 			float tableX = 40f;
 			float tableY = 480f;
@@ -53,7 +65,8 @@ public class KpChartPage extends BasePage {
 			float headHeight = 26f;
 			float headMargin = 13.2f;
 			int[] planetArray = getIntArray(desktopHoro.getPositionForShodasvarg(0), 0);
-			drawBgWithHeader(bgX, bgY, bgWidth, bgHeight, headWidth, headHeight, headMargin, "dsih dqaMyh pkVZ", 14);
+			drawBgWithHeader(bgX, bgY, bgWidth, bgHeight, headWidth, headHeight, headMargin, constant.getKpChart(),
+					(int) subHeadingFontSize);
 			drawChart(tableX, tableY, tableWidth, tableHeight, 12, planetArray, planetArray[12]);
 			tableX = 315f;
 			tableY = 480f;
@@ -66,13 +79,14 @@ public class KpChartPage extends BasePage {
 			headWidth = 170f;
 			headHeight = 26f;
 			headMargin = 13.2f;
-			drawBgWithHeader(bgX, bgY, bgWidth, bgHeight, headWidth, headHeight, headMargin, "jkf'k dqaMyh pkVZ", 14);
+			drawBgWithHeader(bgX, bgY, bgWidth, bgHeight, headWidth, headHeight, headMargin, constant.getRashiChart(),
+					(int) subHeadingFontSize);
 			drawChart(tableX, tableY, tableWidth, tableHeight, 12, planetArray, planetArray[12]);
 			// Draw Basic Details
 			tableX = 39f;
 			tableY = 390f;
 			tableWidth = 514f;
-			tableHeight = 26 + 12 * 20 + 12 * 1;
+			tableHeight = 26 + 13 * 22f + 12 * 1;
 
 			bgX = tableX - 10f;
 			bgY = tableY - tableHeight + 26 - 15f;
@@ -82,7 +96,8 @@ public class KpChartPage extends BasePage {
 			headWidth = 170f;
 			headHeight = 26f;
 			headMargin = 13.2f;
-			drawBgWithHeader(bgX, bgY, bgWidth, bgHeight, headWidth, headHeight, headMargin, "xzg fLFkfr", 14);
+			drawBgWithHeader(bgX, bgY, bgWidth, bgHeight, headWidth, headHeight, headMargin,
+					constant.getPlanetPosition(), (int) subHeadingFontSize);
 			drawPlanetTable(tableX, tableY, tableWidth);
 			drawFooter(poppinsRegularFont, poppinsRegularFont, 15);
 		} catch (Exception e) {
@@ -242,7 +257,7 @@ public class KpChartPage extends BasePage {
 		yArrayLists.add(housePositionsY11);
 		yArrayLists.add(housePositionsY12);
 
-		String[] plaName = constantHindi.plaShortName;
+		String[] plaName = constant.getPlaShortName();
 		for (int i = 0; i < 12; i++) {
 			arrayLists.add(new ArrayList<>());
 		}
@@ -296,7 +311,7 @@ public class KpChartPage extends BasePage {
 		float tx = x;
 		float ty = y;
 		float headerHeight = 26f;
-		float rowHeight = 19f;
+		float rowHeight = 22f;
 		float radius = 8;
 		int rowCount = 13;
 		float divider = 1f;
@@ -316,7 +331,7 @@ public class KpChartPage extends BasePage {
 		for (int i = 0; i < rowCount; i++) {
 			ty = ty - rowHeight - .5f;
 			if (i % 2 == 0) {
-				rowColor = new Color(252, 246, 235);
+				rowColor = Color.WHITE;
 			} else {
 				rowColor = new Color(251, 241, 225);
 			}
@@ -350,21 +365,20 @@ public class KpChartPage extends BasePage {
 	}
 
 	void populatePlanetDetail(float x, float y, float width) throws IOException {
-		ArrayList<BasicPlanetDataModel> list = new PlanetAndSunPlanetPositionCalculation(desktopHoro).getPlanetsData();
-		String[] heading = constantHindi.planetPosHeading;
+		ArrayList<BasicPlanetDataModel> list = new PlanetAndSunPlanetPositionCalculation(desktopHoro)
+				.getPlanetsData(constant);
+		String[] heading = constant.getPlanetPosHeading();
 		float headerHeight = 26f;
 		float tx = x;
-		float starty = utility.getTextBaseline(krutiDevRegularFont, y, headerHeight, 14);
-		float rowHeight = 19f;
-		float boxWidth = 50;
-		float horizontalGap = (width - boxWidth) / 13;
+		float starty = utility.getTextBaseline(krutiDevRegularFont, y, headerHeight, tableHeadingFontSize);
+		float rowHeight = 22f;
 		float[] columnWidth = { 90f, 90f, 150f, 110f, 74.0f };
 		for (int i = 0; i < heading.length; i++) {
-			drawColorShape.drawCenteredBoldText(tx, columnWidth[i], starty, heading[i], 16, krutiDevRegularFont,
-					Color.WHITE);
+			drawColorShape.drawCenteredBoldText(tx, columnWidth[i], starty, heading[i], (int) tableHeadingFontSize,
+					krutiDevRegularFont, Color.WHITE);
 			tx += columnWidth[i];
 		}
-		starty = starty - headerHeight - 3f;
+		starty = y - rowHeight - 1;
 		starty = utility.getTextBaseline(krutiDevRegularFont, starty, rowHeight, 14);
 		BasicPlanetDataModel basicPlanetDataModel;
 		for (int i = 0; i < list.size(); i++) {
@@ -372,19 +386,19 @@ public class KpChartPage extends BasePage {
 			tx = x;
 
 			drawColorShape.drawCenteredText(basicPlanetDataModel.getPlaName(), tx, tx + columnWidth[0], starty,
-					krutiDevRegularFont, 14, planetColors[i]);
+					krutiDevRegularFont, tableHeadingFontSize, planetColors[i]);
 			tx += columnWidth[0];
 			drawColorShape.drawCenteredText(String.valueOf(basicPlanetDataModel.getSign()), tx, tx + columnWidth[1],
-					starty, krutiDevRegularFont, 14, planetColors[i]);
+					starty, krutiDevRegularFont, tableHeadingFontSize, planetColors[i]);
 			tx += columnWidth[1];
 			drawColorShape.drawCenteredText(basicPlanetDataModel.getDegree(), tx, tx + columnWidth[2], starty,
-					poppinsRegularFont, 10, planetColors[i]);
+					poppinsRegularFont, tableHeadingFontSize, planetColors[i]);
 			tx += columnWidth[2];
 			drawColorShape.drawCenteredText(String.valueOf(basicPlanetDataModel.getNaks()), tx, tx + columnWidth[3],
-					starty, krutiDevRegularFont, 14, planetColors[i]);
+					starty, krutiDevRegularFont, tableHeadingFontSize, planetColors[i]);
 			tx += columnWidth[3];
 			drawColorShape.drawCenteredText(String.valueOf(basicPlanetDataModel.getPlaCharan()), tx,
-					tx + columnWidth[4], starty, poppinsRegularFont, 10, planetColors[i]);
+					tx + columnWidth[4], starty, poppinsRegularFont, tableHeadingFontSize, planetColors[i]);
 			starty -= rowHeight + 1;
 		}
 

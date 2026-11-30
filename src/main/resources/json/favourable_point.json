@@ -1,0 +1,133 @@
+[ {
+  "luckyNumbers" : "5",
+  "goodNumbers" : "2, 7, 9",
+  "evilNumbers" : "4, 8",
+  "goodYears" : "14, 23, 32, 41, 50",
+  "luckyDays" : "Thursday",
+  "goodPlanets" : "Jupiter, Sun, Moon",
+  "friendlySigns" : "Gemini, Leo, Sagittarius",
+  "goodLagna" : "Cancer, Libra, Sagittarius, Aquarius",
+  "luckyMetal" : "Gold",
+  "luckyStone" : "Red Coral"
+}, {
+  "luckyNumbers" : "8",
+  "goodNumbers" : "1, 3, 7, 9",
+  "evilNumbers" : "5",
+  "goodYears" : "17, 26, 35, 44, 53",
+  "luckyDays" : "Friday, Wednesday",
+  "goodPlanets" : "Saturn, Mercury, Venus",
+  "friendlySigns" : "Virgo, Capricorn, Taurus",
+  "goodLagna" : "Leo, Scorpio, Capricorn, Pisces",
+  "luckyMetal" : "Silver",
+  "luckyStone" : "Diamond"
+}, {
+  "luckyNumbers" : "2",
+  "goodNumbers" : "1, 3, 7, 9",
+  "evilNumbers" : "5, 8",
+  "goodYears" : "11, 20, 29, 38, 47",
+  "luckyDays" : "Saturday, Friday, Sunday",
+  "goodPlanets" : "Saturn, Venus, Sun",
+  "friendlySigns" : "Virgo, Gemini, Taurus",
+  "goodLagna" : "Leo, Scorpio, Capricorn, Pisces",
+  "luckyMetal" : "Bronze",
+  "luckyStone" : "Emerald"
+}, {
+  "luckyNumbers" : "7",
+  "goodNumbers" : "1, 2, 3, 9",
+  "evilNumbers" : "4, 5, 8",
+  "goodYears" : "16, 25, 34, 43, 52",
+  "luckyDays" : "Sunday, Tuesday",
+  "goodPlanets" : "Sun, Mercury, Mars",
+  "friendlySigns" : "Gemini, Virgo, Libra",
+  "goodLagna" : "Capricorn, Aries, Gemini, Leo",
+  "luckyMetal" : "Silver",
+  "luckyStone" : "Pearl"
+}, {
+  "luckyNumbers" : "5",
+  "goodNumbers" : "1, 3, 7, 9",
+  "evilNumbers" : "8",
+  "goodYears" : "14, 23, 32, 41, 50",
+  "luckyDays" : "Thursday, Tuesday",
+  "goodPlanets" : "Jupiter, Mars, Moon",
+  "friendlySigns" : "Aries, Sagittarius, Gemini",
+  "goodLagna" : "Leo, Scorpio, Pisces",
+  "luckyMetal" : "Gold",
+  "luckyStone" : "Ruby"
+}, {
+  "luckyNumbers" : "2",
+  "goodNumbers" : "2, 4, 5, 8",
+  "evilNumbers" : "1, 7, 9",
+  "goodYears" : "11, 20, 29, 38, 47",
+  "luckyDays" : "Sunday, Friday",
+  "goodPlanets" : "Sun, Venus",
+  "friendlySigns" : "Taurus, Capricorn, Virgo",
+  "goodLagna" : "Sagittarius, Taurus, Capricorn",
+  "luckyMetal" : "Bronze",
+  "luckyStone" : "Emerald"
+}, {
+  "luckyNumbers" : "2",
+  "goodNumbers" : "1, 3, 7, 9",
+  "evilNumbers" : "5, 8",
+  "goodYears" : "11, 20, 29, 38, 47",
+  "luckyDays" : "Saturday, Wednesday, Friday",
+  "goodPlanets" : "Saturn, Mercury, Venus",
+  "friendlySigns" : "Virgo, Capricorn, Aquarius",
+  "goodLagna" : "Leo, Scorpio, Capricorn, Pisces",
+  "luckyMetal" : "Silver",
+  "luckyStone" : "Diamond"
+}, {
+  "luckyNumbers" : "4",
+  "goodNumbers" : "2, 4, 5, 8",
+  "evilNumbers" : "1, 7, 9",
+  "goodYears" : "13, 22, 31, 40, 49",
+  "luckyDays" : "Thursday, Tuesday",
+  "goodPlanets" : "Jupiter, Mars, Moon",
+  "friendlySigns" : "Aries, Leo, Sagittarius",
+  "goodLagna" : "Sagittarius, Pisces, Taurus, Capricorn",
+  "luckyMetal" : "Gold",
+  "luckyStone" : "Red Coral"
+}, {
+  "luckyNumbers" : "1",
+  "goodNumbers" : "1, 3, 7, 9",
+  "evilNumbers" : "5, 8",
+  "goodYears" : "10, 19, 28, 37, 46",
+  "luckyDays" : "Tuesday, Sunday",
+  "goodPlanets" : "Mars, Moon, Sun",
+  "friendlySigns" : "Aries, Leo, Scorpio",
+  "goodLagna" : "Leo, Scorpio, Capricorn, Pisces",
+  "luckyMetal" : "Gold",
+  "luckyStone" : "Yellow Sapphire"
+}, {
+  "luckyNumbers" : "1",
+  "goodNumbers" : "1, 2, 3, 9",
+  "evilNumbers" : "4, 5, 8",
+  "goodYears" : "18, 27, 36, 45, 54",
+  "luckyDays" : "Saturday, Wednesday, Friday",
+  "goodPlanets" : "Saturn, Mercury, Venus",
+  "friendlySigns" : "Gemini, Virgo, Aquarius",
+  "goodLagna" : "Capricorn, Aries, Gemini, Leo",
+  "luckyMetal" : "Iron",
+  "luckyStone" : "Blue Sapphire"
+}, {
+  "luckyNumbers" : "6",
+  "goodNumbers" : "1, 3, 7, 9",
+  "evilNumbers" : "5, 8",
+  "goodYears" : "15, 24, 33, 42, 51",
+  "luckyDays" : "Saturday, Wednesday, Friday",
+  "goodPlanets" : "Saturn, Mercury, Venus",
+  "friendlySigns" : "Virgo, Gemini, Aries",
+  "goodLagna" : "Leo, Scorpio, Capricorn, Pisces",
+  "luckyMetal" : "Iron",
+  "luckyStone" : "Blue Sapphire"
+}, {
+  "luckyNumbers" : "2",
+  "goodNumbers" : "2, 7, 9",
+  "evilNumbers" : "4, 8",
+  "goodYears" : "11, 20, 29, 38, 47",
+  "luckyDays" : "Sunday, Tuesday",
+  "goodPlanets" : "Moon, Sun, Mars",
+  "friendlySigns" : "Cancer, Leo, Sagittarius",
+  "goodLagna" : "Cancer, Libra, Sagittarius, Aquarius",
+  "luckyMetal" : "Gold",
+  "luckyStone" : "Yellow Sapphire"
+} ]

@@ -13,16 +13,10 @@ import org.apache.pdfbox.pdmodel.font.PDType0Font;
 import com.sunastrix.astroganitlib.horo.DesktopHoroNew;
 import com.sunastrix.astropdf.calculation.AshtakVargaCalculation;
 import com.sunastrix.astropdf.model.PageInfo;
+import com.sunastrix.astropdf.util.Constant;
 
 public class AstakvargPage extends BasePage {
-	/*
-	 * Color[] planetColors = { // Ketu - Dark Magenta new Color(105, 20, 55), //
-	 * Venus - Dark Purple/Magenta new Color(110, 20, 80), // Sun - Dark Brown/Gold
-	 * new Color(105, 60, 0), // Moon - Dark Blue new Color(20, 65, 110), // Mars -
-	 * Dark Red new Color(110, 30, 40), // Rahu - Dark Teal new Color(20, 85, 85),
-	 * // Jupiter - Dark Golden Brown new Color(105, 60, 0), // Saturn - Dark Navy
-	 * Blue new Color(20, 45, 100), // Mercury - Dark Green new Color(15, 75, 40) };
-	 */
+
 	Color[] rashiColors = {
 			// 1. Aries (Mesh) - Deep Fire Red (Ruled by Mars)
 			new Color(115, 25, 25),
@@ -50,12 +44,23 @@ public class AstakvargPage extends BasePage {
 			// Jupiter)
 			new Color(80, 40, 75) };
 
-	public AstakvargPage(DesktopHoroNew desktopHoro) {
+	public AstakvargPage(DesktopHoroNew desktopHoro, Constant constant, String langCode) {
+
 		this.desktopHoro = desktopHoro;
+		this.constant = constant;
+		this.langCode = langCode;
+		if (!langCode.equals("0")) {
+			headingFontSize = 18f;
+			subHeadingFontSize = 12f;
+			tableHeadingFontSize = 13f;
+			tableContentFontSize = 11f;
+
+		}
+
 	}
 
 	public PageInfo drawPage(PDDocument document, PDType0Font poppinsRegularFont, PDType0Font krutiDevRegularFont) {
-		String pageHeading = "v\"VdoxZ rkfydk";
+		String pageHeading = constant.getAshtakvargaTable();
 		this.document = document;
 		this.poppinsRegularFont = poppinsRegularFont;
 		this.krutiDevRegularFont = krutiDevRegularFont;
@@ -74,7 +79,7 @@ public class AstakvargPage extends BasePage {
 					cornerSize, cornerSize, 1);
 			drawColorShape.drawSvg(svgBytes, pageWidth - margin - cornerSize, margin, cornerSize, cornerSize, 2);
 			drawColorShape.drawSvg(svgBytes, margin, margin, cornerSize, cornerSize, 3);
-			drawHeader(pageWidth, pageHeight, krutiDevRegularFont, pageHeading);
+			drawHeader1(pageWidth, pageHeight, krutiDevRegularFont, pageHeading, headingFontSize);
 			// Draw Basic Details
 			float tableX = 39f;
 			float tableY = 660f;
@@ -90,7 +95,8 @@ public class AstakvargPage extends BasePage {
 			float headWidth = 170f;
 			float headHeight = 30f;
 			float headMargin = 15.2f;
-			drawBgWithHeader(bgX, bgY, bgWidth, bgHeight, headWidth, headHeight, headMargin, "v\"VdoxZ rkfydk", 14);
+			drawBgWithHeader(bgX, bgY, bgWidth, bgHeight, headWidth, headHeight, headMargin,
+					constant.getAshtakvargaTable(), (int) subHeadingFontSize);
 			drawTable(tableX, tableY, tableWidth, tableHeight);
 			populateAstakvargaTable(tableX, tableY, tableWidth, tableHeight);
 			drawFooter(poppinsRegularFont, poppinsRegularFont, 15);
@@ -122,24 +128,25 @@ public class AstakvargPage extends BasePage {
 		Color rowColor;
 		drawColorShape.drawTopRoundedGradientRect(tx, ty, width, headerHeight, radius - 2, gradientStart, gradientEnd,
 				false);
-
-		ty = ty - 1;
-		drawColorShape.drawLine(tx, ty, tx + width, ty, 1, headerBorderColor);
-
+		ty -= .5;
+		drawColorShape.drawLine(tx, ty, tx + width, ty, 1f, gridColor);
 		for (int i = 0; i < rowCount; i++) {
-			ty = ty - rowHeight;
+			
+			ty = ty - rowHeight - .5f;
 			if (i % 2 == 0) {
+				// rowColor = new Color(252, 246, 235);
 				rowColor = Color.WHITE;
-
 			} else {
-				rowColor = alternateRowColor;
+				rowColor = new Color(251, 241, 225);
 			}
+			
 			contentStream.setNonStrokingColor(rowColor);
+		
 			if (i == rowCount - 1) {
 				drawColorShape.drawSolidBottomRoundedRectangle(tx, ty, width, rowHeight, radius, rowColor);
 			} else {
 				drawColorShape.drawSolidRectAngle(tx, ty, width, rowHeight, rowColor);
-				ty = ty - divider;
+				ty -= .5;
 				drawColorShape.drawLine(tx, ty, tx + width, ty, 1, gridColor);
 			}
 
@@ -164,19 +171,20 @@ public class AstakvargPage extends BasePage {
 
 	void populateAstakvargaTable(float x, float y, float width, float height) throws IOException {
 		String[] ashtakvarg = new AshtakVargaCalculation(desktopHoro).getAshtakVargaData();
-		String[] planets = constantHindi.planets;// { "Rashi", "Sun", "Mon", "Mar", "Mec", "Jup", "Ven", "Sat", "total"
+		String[] planets = constant.getPlanets();// { "Rashi", "Sun", "Mon", "Mar", "Mec", "Jup", "Ven", "Sat", "total"
 													// };
-		String[] rashi = constantHindi.rashiName;// { "Ari", "Tau", "Gem", "Can", "Leo", "Vir", "Lib", "Sco", "Sag",
+		String[] rashi = constant.getRashiName();// { "Ari", "Tau", "Gem", "Can", "Leo", "Vir", "Lib", "Sco", "Sag",
 													// "Cap", "Aqu", "Pis" };
 		float headerHeight = 30;
 		float tx = x;
-		float ty = utility.getTextBaseline(poppinsRegularFont, y, headerHeight, 12);
+		float ty = utility.getTextBaseline(poppinsRegularFont, y, headerHeight, tableHeadingFontSize);
 		float rowHeight = 24f;
 		float boxWidth = 80;
 		float horizontalGap = (width - boxWidth) / 8;
 
 		for (int i = 0; i < planets.length; i++) {
-			drawColorShape.drawCenteredBoldText(tx, boxWidth, ty, planets[i], 18, krutiDevRegularFont, Color.WHITE);
+			drawColorShape.drawCenteredBoldText(tx, boxWidth, ty, planets[i], (int) tableHeadingFontSize,
+					krutiDevRegularFont, Color.WHITE);
 			tx += boxWidth;
 			boxWidth = horizontalGap;
 
@@ -185,7 +193,8 @@ public class AstakvargPage extends BasePage {
 		boxWidth = 80;
 		ty = utility.getTextBaseline(poppinsRegularFont, y - rowHeight - 1, rowHeight, 12);
 		for (int i = 0; i < rashi.length; i++) {
-			drawColorShape.drawCenteredBoldText(tx, boxWidth, ty, rashi[i], 16, krutiDevRegularFont, planetColors[i]);
+			drawColorShape.drawCenteredBoldText(tx, boxWidth, ty, rashi[i], (int) tableContentFontSize,
+					krutiDevRegularFont, planetColors[i]);
 			ty -= (rowHeight + 1);
 		}
 		tx = x + boxWidth;
@@ -196,12 +205,12 @@ public class AstakvargPage extends BasePage {
 			for (int j = 0; j < arr.length + 1; j++) {
 
 				if (j == arr.length) {
-					drawColorShape.drawCenteredBoldText(tx, horizontalGap, ty, String.valueOf(total), 12,
-							poppinsRegularFont, Color.black);
+					drawColorShape.drawCenteredBoldText(tx, horizontalGap, ty, String.valueOf(total),
+							(int) tableContentFontSize, poppinsRegularFont, Color.black);
 				} else {
 					total += Integer.parseInt(arr[j]);
-					drawColorShape.drawCenteredText(arr[j], tx, tx + horizontalGap, ty, poppinsRegularFont, 12,
-							Color.BLACK);
+					drawColorShape.drawCenteredText(arr[j], tx, tx + horizontalGap, ty, poppinsRegularFont,
+							(int) tableContentFontSize, Color.BLACK);
 				}
 				tx = tx + horizontalGap;
 			}

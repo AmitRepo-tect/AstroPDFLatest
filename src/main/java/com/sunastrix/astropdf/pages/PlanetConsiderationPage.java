@@ -20,6 +20,7 @@ import com.sunastrix.astropdf.model.PageInfo;
 import com.sunastrix.astropdf.model.PlanetConsiderationBean;
 import com.sunastrix.astropdf.model.VarshfalDashaBean;
 import com.sunastrix.astropdf.service_impl.PDFGenerateColorServiceImpl;
+import com.sunastrix.astropdf.util.Constant;
 import com.sunastrix.astropdf.util.ConstantHindi;
 
 public class PlanetConsiderationPage extends BasePage {
@@ -68,9 +69,10 @@ public class PlanetConsiderationPage extends BasePage {
 	String munthaDesc;
 	int munthaBhav;
 
-	public PlanetConsiderationPage(DesktopHoroNew desktopHoro, BirthDetailBean birthDetailBean) {
+	public PlanetConsiderationPage(DesktopHoroNew desktopHoro, BirthDetailBean birthDetailBean, Constant constant) {
 		this.desktopHoro = desktopHoro;
 		this.birthDetailBean = birthDetailBean;
+		this.constant = constant;
 		PlanetConsiderationCalculation calculation = new PlanetConsiderationCalculation(desktopHoro);
 		String[] heading = ConstantHindi.plaConsiderationHeading;
 		ArrayList<PlanetConsiderationBean> list = calculation.getPlaConsideration();

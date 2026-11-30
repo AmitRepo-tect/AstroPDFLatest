@@ -12,15 +12,27 @@ import org.apache.pdfbox.pdmodel.font.PDType0Font;
 
 import com.sunastrix.astroganitlib.horo.DesktopHoroNew;
 import com.sunastrix.astropdf.model.PageInfo;
+import com.sunastrix.astropdf.util.Constant;
 
 public class SodasvargaChartPage extends BasePage {
 	Color[] planetColors = { new Color(230, 30, 70), new Color(200, 30, 160), new Color(230, 110, 0),
 			new Color(0, 90, 210), new Color(220, 30, 30), new Color(0, 150, 150), new Color(210, 130, 0),
 			new Color(50, 60, 200), new Color(0, 135, 60), new Color(140, 40, 190), new Color(180, 80, 0),
 			new Color(0, 130, 190), new Color(200, 40, 90) };
+	float planetFont1 = 16f;
+	float planetFont2 = 12f;
 
-	public SodasvargaChartPage(DesktopHoroNew desktopHoro) {
+	public SodasvargaChartPage(DesktopHoroNew desktopHoro, Constant constant, String langCode) {
 		this.desktopHoro = desktopHoro;
+		this.constant = constant;
+		if (!langCode.equals("0")) {
+			headingFontSize = 18f;
+			subHeadingFontSize = 12f;
+			labelFontSize = 11f;
+			valueFontSize = 11f;
+			planetFont1 = 14f;
+			planetFont2 = 10;
+		}
 	}
 
 	public PageInfo printChart(PDDocument document, PDType0Font poppinsRegularFont, PDType0Font krutiDevRegularFont) {
@@ -34,7 +46,7 @@ public class SodasvargaChartPage extends BasePage {
 
 	public PageInfo drawPage(PDDocument document, PDType0Font poppinsRegularFont, PDType0Font krutiDevRegularFont,
 			int[] planetArray, int lagna) {
-		String pageHeading = "'kksM\"koxZ pkVZ";
+		String pageHeading = constant.getShodashvargaChart();
 		this.document = document;
 		this.poppinsRegularFont = poppinsRegularFont;
 		this.krutiDevRegularFont = krutiDevRegularFont;
@@ -47,7 +59,7 @@ public class SodasvargaChartPage extends BasePage {
 			drawColorShape.initialize(pageHeight, pageWidth, document, cs);
 			drawPageBorder(document, pageDetail.getPage());
 			drawCornerImages();
-			drawHeader(pageWidth, pageHeight, krutiDevRegularFont, pageHeading);
+			drawHeader1(pageWidth, pageHeight, krutiDevRegularFont, pageHeading, headingFontSize);
 			// Draw Basic Details
 			float tableX = 40f;
 			float tableY = 480f;
@@ -60,8 +72,9 @@ public class SodasvargaChartPage extends BasePage {
 			float headWidth = 170f;
 			float headHeight = 26f;
 			float headMargin = 13.2f;
-			drawBgWithHeader(bgX, bgY, bgWidth, bgHeight, headWidth, headHeight, headMargin, "yXu pkVZ", 14);
-			drawChart(tableX, tableY, tableWidth, tableHeight, 12, planetArray, planetArray[12]);
+			drawBgWithHeader(bgX, bgY, bgWidth, bgHeight, headWidth, headHeight, headMargin, "yXu pkVZ",
+					(int) subHeadingFontSize);
+			drawChart(tableX, tableY, tableWidth, tableHeight, (int) planetFont2, planetArray, planetArray[12]);
 			tableX = 315f;
 			tableY = 480f;
 			tableWidth = 240f;
@@ -73,8 +86,9 @@ public class SodasvargaChartPage extends BasePage {
 			headWidth = 170f;
 			headHeight = 26f;
 			headMargin = 13.2f;
-			drawBgWithHeader(bgX, bgY, bgWidth, bgHeight, headWidth, headHeight, headMargin, "uoeka'k pkVZ", 14);
-			drawChart(tableX, tableY, tableWidth, tableHeight, 12, planetArray, planetArray[12]);
+			drawBgWithHeader(bgX, bgY, bgWidth, bgHeight, headWidth, headHeight, headMargin, "uoeka'k pkVZ",
+					(int) subHeadingFontSize);
+			drawChart(tableX, tableY, tableWidth, tableHeight, (int) planetFont2, planetArray, planetArray[12]);
 			tableX = 40f;
 			tableY = 190f;
 			tableWidth = 240f;
@@ -86,8 +100,9 @@ public class SodasvargaChartPage extends BasePage {
 			headWidth = 170f;
 			headHeight = 26f;
 			headMargin = 13.2f;
-			drawBgWithHeader(bgX, bgY, bgWidth, bgHeight, headWidth, headHeight, headMargin, "paæ pkVZ", 14);
-			drawChart(tableX, tableY, tableWidth, tableHeight, 12, planetArray, planetArray[12]);
+			drawBgWithHeader(bgX, bgY, bgWidth, bgHeight, headWidth, headHeight, headMargin, "paæ pkVZ",
+					(int) subHeadingFontSize);
+			drawChart(tableX, tableY, tableWidth, tableHeight, (int) planetFont2, planetArray, planetArray[12]);
 			tableX = 315f;
 			tableY = 190f;
 			tableWidth = 240f;
@@ -99,8 +114,9 @@ public class SodasvargaChartPage extends BasePage {
 			headWidth = 170f;
 			headHeight = 26f;
 			headMargin = 13.2f;
-			drawBgWithHeader(bgX, bgY, bgWidth, bgHeight, headWidth, headHeight, headMargin, "uoeka'k pkVZ", 14);
-			drawChart(tableX, tableY, tableWidth, tableHeight, 12, planetArray, planetArray[12]);
+			drawBgWithHeader(bgX, bgY, bgWidth, bgHeight, headWidth, headHeight, headMargin, "uoeka'k pkVZ",
+					(int) subHeadingFontSize);
+			drawChart(tableX, tableY, tableWidth, tableHeight, (int) planetFont2, planetArray, planetArray[12]);
 
 			drawFooter(poppinsRegularFont, poppinsRegularFont, 0);
 
@@ -251,7 +267,7 @@ public class SodasvargaChartPage extends BasePage {
 		yArrayLists.add(housePositionsY11);
 		yArrayLists.add(housePositionsY12);
 
-		String[] plaName = constantHindi.plaShortName;
+		String[] plaName = constant.getPlaShortName();
 		for (int i = 0; i < 12; i++) {
 			arrayLists.add(new ArrayList<>());
 		}

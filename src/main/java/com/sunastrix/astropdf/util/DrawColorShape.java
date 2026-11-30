@@ -211,7 +211,7 @@ public class DrawColorShape {
 	public void drawBoldText(float x, float y, String text, PDType0Font font, float fontSize, Color color)
 			throws IOException {
 		contentStream.setNonStrokingColor(color);
-		float offset = 0.40f;
+		float offset = 0.15f;
 		drawTextInternal(x, y, text, font, fontSize);
 		drawTextInternal(x + offset, y, text, font, fontSize);
 		drawTextInternal(x, y + offset, text, font, fontSize);

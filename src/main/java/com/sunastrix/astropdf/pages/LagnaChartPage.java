@@ -13,19 +13,32 @@ import org.apache.pdfbox.pdmodel.font.PDType0Font;
 import com.sunastrix.astroganitlib.horo.DesktopHoroNew;
 import com.sunastrix.astropdf.model.PageInfo;
 import com.sunastrix.astropdf.service_impl.PDFGenerateColorServiceImpl;
+import com.sunastrix.astropdf.util.Constant;
 
-public class ForthPage extends BasePage {
+public class LagnaChartPage extends BasePage {
 	Color[] planetColors = { new Color(230, 30, 70), new Color(200, 30, 160), new Color(230, 110, 0),
 			new Color(0, 90, 210), new Color(220, 30, 30), new Color(0, 150, 150), new Color(210, 130, 0),
 			new Color(50, 60, 200), new Color(0, 135, 60), new Color(140, 40, 190), new Color(180, 80, 0),
 			new Color(0, 130, 190), new Color(200, 40, 90) };
+	float planetFont1 = 16f;
+	float planetFont2 = 12f;
 
-	public ForthPage(DesktopHoroNew desktopHoro) {
+	public LagnaChartPage(DesktopHoroNew desktopHoro, Constant constant, String langCode) {
 		this.desktopHoro = desktopHoro;
+		this.constant = constant;
+		this.langCode = langCode;
+		if (!langCode.equals("0")) {
+			headingFontSize = 18f;
+			subHeadingFontSize = 12f;
+			labelFontSize = 11f;
+			valueFontSize = 11f;
+			planetFont1 = 14f;
+			planetFont2 = 10;
+		}
 	}
 
 	public PageInfo drawPage(PDDocument document, PDType0Font poppinsRegularFont, PDType0Font krutiDevRegularFont) {
-		String pageHeading = "yXu] paæ vkSj uoeka'k pkVZ";
+		String pageHeading = constant.getChartName();
 		this.document = document;
 		this.poppinsRegularFont = poppinsRegularFont;
 		this.krutiDevRegularFont = krutiDevRegularFont;
@@ -45,7 +58,7 @@ public class ForthPage extends BasePage {
 					cornerSize, cornerSize, 1);
 			drawColorShape.drawSvg(svgBytes, pageWidth - margin - cornerSize, margin, cornerSize, cornerSize, 2);
 			drawColorShape.drawSvg(svgBytes, margin, margin, cornerSize, cornerSize, 3);
-			drawHeader(pageWidth, pageHeight, krutiDevRegularFont, pageHeading);
+			drawHeader1(pageWidth, pageHeight, krutiDevRegularFont, pageHeading, headingFontSize);
 			// Draw Basic Details
 			float tableX = 70f;
 			float tableY = 390f;
@@ -60,10 +73,11 @@ public class ForthPage extends BasePage {
 			float headWidth = 170f;
 			float headHeight = 26f;
 			float headMargin = 13.2f;
-			drawBgWithHeader(bgX, bgY, bgWidth, bgHeight, headWidth, headHeight, headMargin, "yXu pkVZ", 14);
+			drawBgWithHeader(bgX, bgY, bgWidth, bgHeight, headWidth, headHeight, headMargin, constant.getLagnaChart(),
+					(int) subHeadingFontSize);
 
 			int[] planetArray = getIntArray(desktopHoro.getPositionForShodasvarg(0), 0);
-			drawChart(tableX, tableY, tableWidth, tableHeight, planetArray, 16);
+			drawChart(tableX, tableY, tableWidth, tableHeight, planetArray, (int) planetFont1);
 			tableX = 35f;
 			tableY = 100f;
 			tableWidth = 240f;
@@ -77,9 +91,10 @@ public class ForthPage extends BasePage {
 			headWidth = 170f;
 			headHeight = 26f;
 			headMargin = 13.2f;
-			drawBgWithHeader(bgX, bgY, bgWidth, bgHeight, headWidth, headHeight, headMargin, "paæ pkVZ", 14);
+			drawBgWithHeader(bgX, bgY, bgWidth, bgHeight, headWidth, headHeight, headMargin, constant.getMoonChart(),
+					(int) subHeadingFontSize);
 			planetArray = getIntArray(desktopHoro.getPositionForShodasvarg(0), 2);
-			drawChart(tableX, tableY, tableWidth, tableHeight, planetArray, 12);
+			drawChart(tableX, tableY, tableWidth, tableHeight, planetArray, (int) planetFont2);
 			tableX = 310f;
 			tableY = 100f;
 			tableWidth = 240f;
@@ -93,9 +108,10 @@ public class ForthPage extends BasePage {
 			headWidth = 170f;
 			headHeight = 26f;
 			headMargin = 13.2f;
-			drawBgWithHeader(bgX, bgY, bgWidth, bgHeight, headWidth, headHeight, headMargin, "uoeka'k pkVZ", 14);
+			drawBgWithHeader(bgX, bgY, bgWidth, bgHeight, headWidth, headHeight, headMargin,
+					constant.getNavamshaChart(), (int) subHeadingFontSize);
 			planetArray = getIntArray(desktopHoro.getPositionForShodasvarg(5), 0);
-			drawChart(tableX, tableY, tableWidth, tableHeight, planetArray, 12);
+			drawChart(tableX, tableY, tableWidth, tableHeight, planetArray, (int) planetFont2);
 
 			drawFooter(poppinsRegularFont, poppinsRegularFont, 0);
 
@@ -144,18 +160,12 @@ public class ForthPage extends BasePage {
 
 	private void printPlanetsInHouse(float x, float y, float width, float height, int[] planetArray, int lagnaRashi,
 			int fontSize) throws IOException {
-		float cx = x;
-		float cy = y;
-		float cwidth = width;
-		float cheight = height;
+
 		float quarterX = width / 4;
 		float quarterY = height / 4;
-		float halfX = width / 2;
 		float halfY = height / 2;
 		float hMargin = quarterX / 4;
 		float vMargin = quarterY / 5;
-		float centerX1 = (x + hMargin / 2);
-		float centerY1 = y + 3 * quarterY + vMargin / 2;
 
 		/* 2,6,8 and 12 house */
 		float[] housePositionsX2 = { x + quarterX - 5, x + quarterX - 5 - hMargin, x + quarterX - 5 + hMargin,
@@ -245,7 +255,7 @@ public class ForthPage extends BasePage {
 		yArrayLists.add(housePositionsY11);
 		yArrayLists.add(housePositionsY12);
 
-		String[] plaName = constantHindi.plaShortName;
+		String[] plaName = constant.getPlaShortName();
 		for (int i = 0; i < 12; i++) {
 			arrayLists.add(new ArrayList<>());
 		}
@@ -305,4 +315,5 @@ public class ForthPage extends BasePage {
 		intArray[planetPosition.length - 1] = lagna;
 		return intArray;
 	}
+
 }

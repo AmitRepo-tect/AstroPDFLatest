@@ -13,17 +13,25 @@ import com.sunastrix.astroganitlib.horo.DesktopHoroNew;
 import com.sunastrix.astroganitlib.model.BirthDetailBean;
 import com.sunastrix.astropdf.model.PageInfo;
 import com.sunastrix.astropdf.service_impl.PDFGenerateColorServiceImpl;
+import com.sunastrix.astropdf.util.Constant;
 import com.sunastrix.astropdf.util.ConstantHindi;
 import com.sunastrix.astropdf.util.DrawColorShape;
 import com.sunastrix.astropdf.util.DrawShape;
 import com.sunastrix.astropdf.util.Utility;
 
-//http://10.218.60.216:5001/generatepdf_color?name=Jdjdjdjd&sex=M&day=24&month=7&year=2026&hrs=22&min=35&sec=24&place=Jhunjhunun&latDeg=28&latMin=0&latNS=N&longDeg=75&longMin=30&longEW=E&state=New Delhi&country=India&timezone=5.5&timezoneStr=5.5&dst=0&ayanamsa=0&charting=0&kphn=0&button1=Get+Kundali&languageCode=0
+//http://10.111.40.216:5001/generatepdf_color?name=Jdjdjdjd&sex=M&day=24&month=7&year=2026&hrs=22&min=35&sec=24&place=Jhunjhunun&latDeg=28&latMin=0&latNS=N&longDeg=75&longMin=30&longEW=E&state=New Delhi&country=India&timezone=5.5&timezoneStr=5.5&dst=0&ayanamsa=0&charting=0&kphn=0&button1=Get+Kundali&languageCode=0
 public class BasePage {
 	Utility utility = new Utility();
-	ConstantHindi constantHindi = new ConstantHindi();
+	Constant constant;
+	float headingFontSize = 26f;
+	float subHeadingFontSize = 14f;
+	float tableHeadingFontSize = 16f;
+	float tableContentFontSize = 14f;
+	float labelFontSize = 14f;
+	float valueFontSize;
 	BirthDetailBean birthDetailBean;
 	DesktopHoroNew desktopHoro;
+	String langCode;
 	float pageWidth;
 	float pageHeight;
 	PDDocument document;
@@ -78,6 +86,72 @@ public class BasePage {
 		} catch (Exception e) {
 
 		}
+
+	}
+
+	void drawHeader1(float pageWidth, float pageHeight, PDType0Font titleFont, String title, float fontSize)
+			throws IOException {
+
+		float centerX = pageWidth / 2f;
+
+		// Title baseline
+		float titleY = pageHeight - 60f;
+
+		// =========================================================
+		// COLORS
+		// =========================================================
+
+		Color maroon = new Color(105, 0, 0);
+		Color orange = new Color(225, 147, 0);
+		contentStream.saveGraphicsState();
+
+		// 1. TITLE
+
+		// String title = "Astrological Profile";
+		// float fontSize = 26f;
+		float rowHeight = 40f;
+		float titleWidth = titleFont.getStringWidth(title) / 1000f * fontSize;
+		float titleX = centerX - titleWidth / 2f;
+		float headingY = rowHeight / 2 + titleY;
+		drawColorShape.drawBoldText(titleX, headingY - 6, title, titleFont, fontSize, maroon);
+
+		// =====================================================
+		// STAR
+		// =====================================================
+
+		drawColorShape.drawFourPointStar(titleX - 32f, headingY, 9f, orange);
+		drawColorShape.drawFourPointStar(titleX + titleWidth + 32f, headingY, 9f, orange);
+
+		// =====================================================
+		// 4. DECORATIVE LINE
+		// =====================================================
+
+		float lineY = pageHeight - 100f;
+		byte[] svgBytes = getClass().getResourceAsStream("/images/ornamental_shape.svg").readAllBytes();
+		float lineWidth = 105f;
+		float lineHeight = 41f;
+		float lineX = (pageWidth - lineWidth) / 2f;
+		try {
+			drawColorShape.drawSvgExact(svgBytes, lineX, lineY, lineWidth, lineHeight);
+		} catch (Exception e) {
+
+		}
+		Color gold = new Color(243, 155, 0);
+		float centerY = lineY + (lineHeight / 2f) + 6.5f;
+		float gap = -3f;
+		float sideLength = 100f;
+		float radius = 3f;
+		// LEFT
+		float leftBulletX = lineX - gap - sideLength;
+		float leftLineEndX = lineX - gap;
+		drawColorShape.drawLine(leftBulletX, centerY, leftLineEndX, centerY, 1f, gold);
+		drawColorShape.drawFilledCircle(contentStream, leftBulletX, centerY, radius, gold);
+		// RIGHT
+		float rightLineStartX = lineX + lineWidth + gap;
+		float rightBulletX = rightLineStartX + sideLength;
+		drawColorShape.drawLine(rightLineStartX, centerY, rightBulletX, centerY, 1f, gold);
+		drawColorShape.drawFilledCircle(contentStream, rightBulletX, centerY, radius, gold);
+		contentStream.restoreGraphicsState();
 
 	}
 

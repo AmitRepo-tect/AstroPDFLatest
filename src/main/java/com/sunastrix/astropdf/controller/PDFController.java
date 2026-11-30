@@ -40,7 +40,6 @@ public class PDFController {
 		DateTimeBean dateTimeBean = new DateTimeBean(day, month, year, hrs, min, sec);
 		BirthDetailBean birthDetailBean = new BirthDetailBean(-1, name, sex, dateTimeBean, placeDetail, dst, ayanamsa,
 				"", kphn, "", languageCode, -1L, -1L, -1L);
-	
 
 		response.setContentType("application/pdf");
 		response.setHeader("Content-Disposition", "attachment; filename=\"drawing.pdf\"");
@@ -53,7 +52,7 @@ public class PDFController {
 			e.printStackTrace();
 		}
 	}
-	
+
 	@GetMapping("/generatepdf_color")
 	public void generateColorPdf(HttpServletResponse response, @RequestParam String name, @RequestParam String sex,
 			@RequestParam String day, @RequestParam String month, @RequestParam String year, @RequestParam String hrs,
@@ -70,11 +69,11 @@ public class PDFController {
 		DateTimeBean dateTimeBean = new DateTimeBean(day, month, year, hrs, min, sec);
 		BirthDetailBean birthDetailBean = new BirthDetailBean(-1, name, sex, dateTimeBean, placeDetail, dst, ayanamsa,
 				"", kphn, "", languageCode, -1L, -1L, -1L);
-	
+
 		response.setContentType("application/pdf");
 		response.setHeader("Content-Disposition", "attachment; filename=\"drawing.pdf\"");
 		try {
-			byte[] baos = pdfGenerateColorService.generatePDF(birthDetailBean);
+			byte[] baos = pdfGenerateColorService.generatePDF(birthDetailBean, languageCode);
 			response.setContentLength(baos.length);
 			response.getOutputStream().write(baos);
 			response.getOutputStream().flush();

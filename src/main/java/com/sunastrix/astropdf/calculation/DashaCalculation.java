@@ -6,28 +6,28 @@ import com.sunastrix.astroganitlib.horo.DesktopHoroNew;
 import com.sunastrix.astroganitlib.model.BirthDetailBean;
 import com.sunastrix.astroganitlib.model.DateTimeBean;
 import com.sunastrix.astropdf.model.DasaBean;
+import com.sunastrix.astropdf.util.Constant;
 import com.sunastrix.astropdf.util.ConstantHindi;
 
 public class DashaCalculation {
 	BirthDetailBean birthDetailBean;
 	DesktopHoroNew desktopHoro;
 	int[] duration = { 1, 2, 3, 4, 5, 6, 7, 8 };
-	ConstantHindi constantHindi;
+	// ConstantHindi constantHindi;
 	private int[] yearOfVimPlanets = { 7, 20, 6, 10, 7, 18, 16, 19, 17 };
 	private int nakshatra;
 	private DasaBean[] mahaDasaArr;
 	private DasaBean[] antaraDasaArr;
 	private DasaBean[] pratyantraDasaArr;
 	private DasaBean[] sookshamDasaArr;
+	Constant constant;
+	private String[] arrVimDasa;
 
-	// private String[] arrVimDasa = { "Ke", "Ve", "Su", "Mo", "Ma", "Ra", "Ju",
-	// "Sa", "Me" };
-	private String[] arrVimDasa = { "dsrq", "'kqØ", "lw;Z", "paæ", "eaxy", "jkgq", "xq#", "'kfu", "cq/k" };
-
-	public DashaCalculation(BirthDetailBean birthDetailBean, DesktopHoroNew desktopHoro) {
+	public DashaCalculation(BirthDetailBean birthDetailBean, DesktopHoroNew desktopHoro, Constant constant) {
 		this.birthDetailBean = birthDetailBean;
 		this.desktopHoro = desktopHoro;
-		constantHindi = new ConstantHindi();
+		this.constant = constant;
+		arrVimDasa = constant.getVimDasaPlanets();
 	}
 
 	public ArrayList<DasaBean> getVimDasaFormmattedData() {

@@ -12,6 +12,7 @@ import com.sunastrix.astroganitlib.horo.DesktopHoroNew;
 import com.sunastrix.astropdf.calculation.PrashtakVargaCalculation;
 import com.sunastrix.astropdf.model.PageInfo;
 import com.sunastrix.astropdf.model.PrastharashtakvargaModel;
+import com.sunastrix.astropdf.util.Constant;
 
 public class PrastakvragaPage extends BasePage {
 	/*
@@ -28,8 +29,16 @@ public class PrastakvragaPage extends BasePage {
 
 	String[] headings;
 
-	public PrastakvragaPage(DesktopHoroNew desktopHoro) {
+	public PrastakvragaPage(DesktopHoroNew desktopHoro, Constant constant, String langCode) {
 		this.desktopHoro = desktopHoro;
+		this.constant = constant;
+		if (!langCode.equals("0")) {
+			headingFontSize = 18f;
+			subHeadingFontSize = 12f;
+			tableHeadingFontSize = 13f;
+			tableContentFontSize = 11f;
+
+		}
 	}
 
 	public PageInfo printPrastakvargaTable(PDDocument document, PDType0Font poppinsRegularFont,
@@ -38,7 +47,7 @@ public class PrastakvragaPage extends BasePage {
 		this.poppinsRegularFont = poppinsRegularFont;
 		this.krutiDevRegularFont = krutiDevRegularFont;
 		prashtakVargaList = new PrashtakVargaCalculation(desktopHoro).getPrashtakVargaData();
-		headings = constantHindi.prastakvargaLabels;
+		headings = constant.getPrastakvargaLabels();
 		PageInfo pageInfo = drawPage();
 		drawPage();
 		drawPage();
@@ -47,7 +56,7 @@ public class PrastakvragaPage extends BasePage {
 	}
 
 	public PageInfo drawPage() {
-		String pageHeading = "çLrjv\"VdoxZ rkfydk";
+		String pageHeading = constant.getPrastharashtakVargaTable();
 		PageDetail pageDetail = addPage(pageHeading);
 
 		try (PDPageContentStream cs = new PDPageContentStream(document, pageDetail.getPage())) {
@@ -56,7 +65,7 @@ public class PrastakvragaPage extends BasePage {
 			drawColorShape.initialize(pageHeight, pageWidth, document, cs);
 			drawPageBorder(document, pageDetail.getPage());
 			drawCornerImages();
-			drawHeader(pageWidth, pageHeight, krutiDevRegularFont, pageHeading);
+			drawHeader1(pageWidth, pageHeight, krutiDevRegularFont, pageHeading, headingFontSize);
 			// Draw Basic Details
 			float tableX = 39f;
 			float tableY = 670f;
@@ -71,7 +80,7 @@ public class PrastakvragaPage extends BasePage {
 			float headWidth = 170f;
 			float headHeight = 30f;
 			float headMargin = 15.2f;
-			drawBgWithHeader(bgX, bgY, bgWidth, bgHeight, headWidth, headHeight, headMargin, headings[count], 14);
+			drawBgWithHeader(bgX, bgY, bgWidth, bgHeight, headWidth, headHeight, headMargin, headings[count], (int)subHeadingFontSize);
 			drawTable(tableX, tableY, tableWidth, tableHeight);
 			populatePrastakTable(tableX, tableY, tableWidth, tableHeight);
 
@@ -84,7 +93,7 @@ public class PrastakvragaPage extends BasePage {
 			headWidth = 170f;
 			headHeight = 30f;
 			headMargin = 15.2f;
-			drawBgWithHeader(bgX, bgY, bgWidth, bgHeight, headWidth, headHeight, headMargin, headings[count], 12);
+			drawBgWithHeader(bgX, bgY, bgWidth, bgHeight, headWidth, headHeight, headMargin, headings[count], (int)subHeadingFontSize);
 			drawTable(tableX, tableY, tableWidth, tableHeight);
 			populatePrastakTable(tableX, tableY, tableWidth, tableHeight);
 
@@ -110,7 +119,7 @@ public class PrastakvragaPage extends BasePage {
 		Color headerBorderColor = new Color(205, 50, 0);
 		Color outerBorderColor = new Color(215, 125, 40);
 		Color gridColor = new Color(225, 215, 200);
-		Color alternateRowColor = new Color(251, 241, 225);//new Color(255, 250, 240);
+		Color alternateRowColor = new Color(251, 241, 225);// new Color(255, 250, 240);
 		Color rowColor;
 		drawColorShape.drawTopRoundedGradientRect(tx, ty, width, headerHeight, radius - 2, gradientStart, gradientEnd,
 				false);
@@ -122,7 +131,7 @@ public class PrastakvragaPage extends BasePage {
 			ty = ty - rowHeight;
 			if (i % 2 == 0) {
 				rowColor = Color.WHITE;
-				
+
 			} else {
 				rowColor = alternateRowColor;
 			}
@@ -155,9 +164,9 @@ public class PrastakvragaPage extends BasePage {
 	}
 
 	void populatePrastakTable(float x, float y, float width, float height) throws IOException {
-		String[] planets = constantHindi.praPlaFullName;// { "Sun", "Mon", "Mar", "Mec", "Jup", "Ven", "Sat", "Asc",
+		String[] planets = constant.getPraPlaFullName();// { "Sun", "Mon", "Mar", "Mec", "Jup", "Ven", "Sat", "Asc",
 														// "total" };
-		String[] rashi = constantHindi.rashiNames;
+		String[] rashi = constant.getRashiShortNames();
 		float headerHeight = 30;
 		float tx = x;
 		float ty = utility.getTextBaseline(krutiDevRegularFont, y, headerHeight, 16);
@@ -166,7 +175,7 @@ public class PrastakvragaPage extends BasePage {
 		float horizontalGap = (width - boxWidth) / 13;
 
 		for (int i = 0; i < rashi.length; i++) {
-			drawColorShape.drawCenteredBoldText(tx, boxWidth, ty, rashi[i], 16, krutiDevRegularFont, Color.WHITE);
+			drawColorShape.drawCenteredBoldText(tx, boxWidth, ty, rashi[i], (int)tableHeadingFontSize, krutiDevRegularFont, Color.WHITE);
 			tx += boxWidth;
 			boxWidth = horizontalGap;
 
@@ -175,7 +184,7 @@ public class PrastakvragaPage extends BasePage {
 		boxWidth = 50;
 		ty = utility.getTextBaseline(poppinsRegularFont, y - rowHeight - 1, rowHeight, 12);
 		for (int i = 0; i < planets.length; i++) {
-			drawColorShape.drawCenteredBoldText(tx, boxWidth, ty, planets[i], 16, krutiDevRegularFont, planetColors[i]);
+			drawColorShape.drawCenteredBoldText(tx, boxWidth, ty, planets[i], (int)tableContentFontSize, krutiDevRegularFont, planetColors[i]);
 			ty -= (rowHeight + 1);
 		}
 		tx = x + boxWidth;

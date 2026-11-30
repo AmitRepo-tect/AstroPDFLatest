@@ -241,6 +241,10 @@ public class Utility extends SUtil implements Serializable {
 		return arr[0] + constantHindi.colon + arr[1] + constantHindi.colon + arr[2];
 	}
 
+	public String getFormattedTime(Constant constant, int[] arr) {
+		return arr[0] + constant.getColon() + arr[1] + constant.getColon() + arr[2];
+	}
+
 	public float getTextWidth(String text, PDType0Font font, float fontSize) throws IOException {
 
 		if (text == null || text.isEmpty()) {
@@ -289,19 +293,16 @@ public class Utility extends SUtil implements Serializable {
 		float textHeight = ascent - descent;
 		return boxY + (boxHeight - textHeight) / 2f - descent;
 	}
-	public float getTextBaselineNew(
-	        PDType0Font font,
-	        float boxY,
-	        float boxHeight,
-	        float fontSize) throws IOException {
 
-	    BoundingBox bbox = font.getBoundingBox();
+	public float getTextBaselineNew(PDType0Font font, float boxY, float boxHeight, float fontSize) throws IOException {
 
-	    float lowerY = bbox.getLowerLeftY() / 1000f * fontSize;
-	    float upperY = bbox.getUpperRightY() / 1000f * fontSize;
+		BoundingBox bbox = font.getBoundingBox();
 
-	    float textCenter = (lowerY + upperY) / 2f;
+		float lowerY = bbox.getLowerLeftY() / 1000f * fontSize;
+		float upperY = bbox.getUpperRightY() / 1000f * fontSize;
 
-	    return boxY + boxHeight / 2f - textCenter;
+		float textCenter = (lowerY + upperY) / 2f;
+
+		return boxY + boxHeight / 2f - textCenter;
 	}
 }

@@ -18,6 +18,7 @@ import com.sunastrix.astropdf.calculation.VarshfalCalculation;
 import com.sunastrix.astropdf.model.PageInfo;
 import com.sunastrix.astropdf.model.VarshfalDashaBean;
 import com.sunastrix.astropdf.service_impl.PDFGenerateColorServiceImpl;
+import com.sunastrix.astropdf.util.Constant;
 
 public class VarshfalPredictionPage extends BasePage {
 	Color[][] headerGradientColors = {
@@ -65,10 +66,11 @@ public class VarshfalPredictionPage extends BasePage {
 	String munthaDesc;
 	int munthaBhav;
 
-	public VarshfalPredictionPage(DesktopHoroNew desktopHoro, BirthDetailBean birthDetailBean) {
+	public VarshfalPredictionPage(DesktopHoroNew desktopHoro, BirthDetailBean birthDetailBean, Constant constant) {
 		this.desktopHoro = desktopHoro;
 		this.birthDetailBean = birthDetailBean;
-		VarshfalCalculation varshfalCalculation = new VarshfalCalculation();
+		this.constant = constant;
+		VarshfalCalculation varshfalCalculation = new VarshfalCalculation(constant);
 		Calendar calendar = Calendar.getInstance();
 		int currentYear = calendar.get(Calendar.YEAR);
 		int birthYear = Integer.parseInt(birthDetailBean.getDateTimeBean().getYear());

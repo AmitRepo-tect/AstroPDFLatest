@@ -1,11 +1,9 @@
 package com.sunastrix.astropdf.calculation;
 
 import java.util.ArrayList;
-
 import com.sunastrix.astroganitlib.horo.DesktopHoroNew;
 import com.sunastrix.astropdf.model.KundliChalitTableModel;
-import com.sunastrix.astropdf.util.ConstantHindi;
-
+import com.sunastrix.astropdf.util.Constant;
 
 public class ChalitCalculation {
 	DesktopHoroNew desktopHoro;
@@ -168,14 +166,14 @@ public class ChalitCalculation {
 		return strFormattedDeg.trim();
 	}
 
-	public ArrayList<KundliChalitTableModel> getChalitTableData() {
+	public ArrayList<KundliChalitTableModel> getChalitTableData(Constant constant) {
 		ArrayList<KundliChalitTableModel> arrayList = new ArrayList<KundliChalitTableModel>();
 		double[] cuspDegArrayList = getCuspsDegreeArray();
 		double[] midDegArrayList = getCuspsMidDegreeArrayForChalit();
 		String degSign = "°";
 		String minSign = "'";
 		String secSign = "\"";
-		String[] rashiShortNameArr = new ConstantHindi().rashiName;
+		String[] rashiShortNameArr = constant.getRashiName();
 		for (int i = 0; i < 12; i++) {
 			int bhBegRashi = (int) (cuspDegArrayList[i] / 30.0);
 			int midBhRashi = (int) (midDegArrayList[i] / 30.0);

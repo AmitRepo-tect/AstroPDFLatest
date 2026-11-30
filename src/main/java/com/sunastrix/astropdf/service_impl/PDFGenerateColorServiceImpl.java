@@ -33,7 +33,7 @@ import com.sunastrix.astropdf.calculation.DashaCalculation;
 import com.sunastrix.astropdf.model.PageInfo;
 import com.sunastrix.astropdf.pages.AstakvargPage;
 import com.sunastrix.astropdf.pages.PlanetPosPage;
-import com.sunastrix.astropdf.pages.ForthPage;
+import com.sunastrix.astropdf.pages.LagnaChartPage;
 import com.sunastrix.astropdf.pages.KPSignificatorPage;
 import com.sunastrix.astropdf.pages.KpBhavSandhiPage;
 import com.sunastrix.astropdf.pages.KpChartPage;
@@ -57,6 +57,8 @@ import com.sunastrix.astropdf.pages.VarshfalTablePage;
 import com.sunastrix.astropdf.pages.VrashfalPage;
 import com.sunastrix.astropdf.pages.YoginiDasaPage;
 import com.sunastrix.astropdf.service.PDFGenerateColorService;
+import com.sunastrix.astropdf.util.Constant;
+import com.sunastrix.astropdf.util.ConstantEnglish;
 import com.sunastrix.astropdf.util.ConstantHindi;
 import com.sunastrix.astropdf.util.DrawShape;
 import com.sunastrix.astropdf.util.Utility;
@@ -69,10 +71,12 @@ public class PDFGenerateColorServiceImpl implements PDFGenerateColorService {
 	BirthDetailBean birthDetailBean;
 	DashaCalculation calculation;
 	PDPageContentStream contentStream;
+	public PDType0Font font1;
+	public PDType0Font font2;
 	public PDType0Font poppinsRegularFont;
 	public PDType0Font krutiDevRegularFont;
 	public PDType0Font notoSerifDevanagariRegularFont;
-	ConstantHindi constantHindi;
+	Constant constant;
 	float pageWidth;
 	float pageHeight;
 	PDRectangle mediaBox;
@@ -84,7 +88,7 @@ public class PDFGenerateColorServiceImpl implements PDFGenerateColorService {
 	ArrayList<PageInfo> pageList3;
 	public static int pageNo;
 
-	public byte[] generatePDF(BirthDetailBean birthDetailBean) throws IOException {
+	public byte[] generatePDF(BirthDetailBean birthDetailBean, String langCode) throws IOException {
 		pageNo = 0;
 		pageList = new ArrayList<PageInfo>();
 		pageList2 = new ArrayList<PageInfo>();
@@ -107,74 +111,82 @@ public class PDFGenerateColorServiceImpl implements PDFGenerateColorService {
 		}
 		this.birthDetailBean = birthDetailBean;
 		desktopHoro = getDesktopHoro(birthDetailBean);
-		constantHindi = new ConstantHindi();
+		if (langCode.equals("0")) {
+			constant = new ConstantHindi();
+			font1 = poppinsRegularFont;
+			font2 = krutiDevRegularFont;
+		} else {
+			constant = new ConstantEnglish();
+			font1 = poppinsRegularFont;
+			font2 = poppinsRegularFont;
+		}
+
 		utility = new Utility();
 		printCoverPage(document);
 
-		PageInfo pageInfo = new BirthDetailPage(desktopHoro, birthDetailBean).drawPage(document, poppinsRegularFont,
-				krutiDevRegularFont);
+		PageInfo pageInfo = new BirthDetailPage(desktopHoro, birthDetailBean, constant, langCode).drawPage(document,
+				font1, font2);
 		pageList.add(pageInfo);
-		pageInfo = new GhatakAndFavourablePage(desktopHoro).drawPage(document, poppinsRegularFont, krutiDevRegularFont);
+		pageInfo = new GhatakAndFavourablePage(desktopHoro, constant, langCode).drawPage(document, font1, font2);
 		pageList.add(pageInfo);
-		pageInfo = new ForthPage(desktopHoro).drawPage(document, poppinsRegularFont, krutiDevRegularFont);
+		pageInfo = new LagnaChartPage(desktopHoro, constant, langCode).drawPage(document, font1, font2);
 		pageList.add(pageInfo);
-		pageInfo = new PlanetPosPage(desktopHoro, birthDetailBean).drawPage(document, poppinsRegularFont,
-				krutiDevRegularFont);
+		pageInfo = new PlanetPosPage(desktopHoro, birthDetailBean, constant, langCode).drawPage(document, font1, font2);
 		pageList.add(pageInfo);
-		pageInfo = new ChalitChartAndTablePage(desktopHoro, birthDetailBean).drawPage(document, poppinsRegularFont,
-				krutiDevRegularFont);
+		pageInfo = new ChalitChartAndTablePage(desktopHoro, birthDetailBean, constant, langCode).drawPage(document,
+				font1, font2);
 		pageList.add(pageInfo);
-		pageInfo = new AstakvargPage(desktopHoro).drawPage(document, poppinsRegularFont, krutiDevRegularFont);
+		pageInfo = new AstakvargPage(desktopHoro, constant, langCode).drawPage(document, font1, font2);
 		pageList.add(pageInfo);
-		pageInfo = new PrastakvragaPage(desktopHoro).printPrastakvargaTable(document, poppinsRegularFont,
-				krutiDevRegularFont);
+		pageInfo = new PrastakvragaPage(desktopHoro, constant, langCode).printPrastakvargaTable(document, font1, font2);
 		pageList.add(pageInfo);
-		DashaPage dashaPage = new DashaPage(desktopHoro, birthDetailBean);
-		pageInfo = dashaPage.printAnterDasha(document, poppinsRegularFont, krutiDevRegularFont);
+		DashaPage dashaPage = new DashaPage(desktopHoro, birthDetailBean, constant, langCode);
+		pageInfo = dashaPage.printAnterDasha(document, font1, font2);
 		pageList.add(pageInfo);
-		pageInfo = dashaPage.printPratyntarDasha(document, poppinsRegularFont, krutiDevRegularFont);
+		pageInfo = dashaPage.printPratyntarDasha(document, font1, font2);
 		pageList.add(pageInfo);
-		pageInfo = new YoginiDasaPage(desktopHoro, birthDetailBean).printDasha(document, poppinsRegularFont,
-				krutiDevRegularFont);
+		pageInfo = new YoginiDasaPage(desktopHoro, birthDetailBean, constant, langCode).printDasha(document, font1,
+				font2);
 		pageList.add(pageInfo);
-		pageInfo = new SodasvargaChartPage(desktopHoro).printChart(document, poppinsRegularFont, krutiDevRegularFont);
+		pageInfo = new SodasvargaChartPage(desktopHoro, constant, langCode).printChart(document, font1, font2);
 		pageList.add(pageInfo);
-		SodasvargaTablePage sodasvargaTablePage = new SodasvargaTablePage(desktopHoro, birthDetailBean);
-		pageInfo = sodasvargaTablePage.printShodasvargaTable(document, poppinsRegularFont, krutiDevRegularFont);
+		SodasvargaTablePage sodasvargaTablePage = new SodasvargaTablePage(desktopHoro, birthDetailBean, constant,
+				langCode);
+		pageInfo = sodasvargaTablePage.printShodasvargaTable(document, font1, font2);
 		pageList.add(pageInfo);
-		pageInfo = sodasvargaTablePage.printShodasvargaBhavTable(document, poppinsRegularFont, krutiDevRegularFont);
+		pageInfo = sodasvargaTablePage.printShodasvargaBhavTable(document, font1, font2);
 		pageList2.add(pageInfo);
-		pageInfo = new LagnaPredictionPage(desktopHoro, birthDetailBean).drawPage(document, poppinsRegularFont,
-				krutiDevRegularFont);
+		pageInfo = new LagnaPredictionPage(desktopHoro, birthDetailBean, constant).drawPage(document,
+				poppinsRegularFont, krutiDevRegularFont);
 		pageList2.add(pageInfo);
-		pageInfo = new NakshReportPage(desktopHoro, birthDetailBean).drawPage(document, poppinsRegularFont,
-				krutiDevRegularFont);
-		pageList2.add(pageInfo);
-		pageInfo = new VarshfalPredictionPage(desktopHoro, birthDetailBean).drawPage(document, poppinsRegularFont,
+		pageInfo = new NakshReportPage(desktopHoro, birthDetailBean, constant).drawPage(document, poppinsRegularFont,
 				krutiDevRegularFont);
 		pageList2.add(pageInfo);
-		pageInfo = new PlanetConsiderationPage(desktopHoro, birthDetailBean).drawPage(document, poppinsRegularFont,
+		pageInfo = new VarshfalPredictionPage(desktopHoro, birthDetailBean, constant).drawPage(document,
+				poppinsRegularFont, krutiDevRegularFont);
+		pageList2.add(pageInfo);
+		pageInfo = new PlanetConsiderationPage(desktopHoro, birthDetailBean, constant).drawPage(document,
+				poppinsRegularFont, krutiDevRegularFont);
+		pageList2.add(pageInfo);
+		pageInfo = new LifePredictionPage(desktopHoro, birthDetailBean, constant).drawPage(document, poppinsRegularFont,
 				krutiDevRegularFont);
 		pageList2.add(pageInfo);
-		pageInfo = new LifePredictionPage(desktopHoro, birthDetailBean).drawPage(document, poppinsRegularFont,
-				krutiDevRegularFont);
+		pageInfo = new KpChartPage(desktopHoro, constant, langCode).drawPage(document, font1, font2);
 		pageList2.add(pageInfo);
-		pageInfo = new KpChartPage(desktopHoro).drawPage(document, poppinsRegularFont, krutiDevRegularFont);
+		pageInfo = new KpBhavSandhiPage(desktopHoro, constant, langCode).drawPage(document, font1, font2);
 		pageList2.add(pageInfo);
-		pageInfo = new KpBhavSandhiPage(desktopHoro).drawPage(document, poppinsRegularFont, krutiDevRegularFont);
+		pageInfo = new KPSignificatorPage(desktopHoro, constant, langCode).drawPage(document, font1, font2);
 		pageList2.add(pageInfo);
-		pageInfo = new KPSignificatorPage(desktopHoro).drawPage(document, poppinsRegularFont, krutiDevRegularFont);
+		pageInfo = new KpNakshNadiPage(desktopHoro, constant, langCode).drawPage(document, font1, font2);
 		pageList2.add(pageInfo);
-		pageInfo = new KpNakshNadiPage(desktopHoro).drawPage(document, poppinsRegularFont, krutiDevRegularFont);
+		pageInfo = new KpCilPage(desktopHoro, constant, langCode).drawPage(document, font1, font2);
 		pageList2.add(pageInfo);
-		pageInfo = new KpCilPage(desktopHoro).drawPage(document, poppinsRegularFont, krutiDevRegularFont);
+		pageInfo = new KpRulingPage(desktopHoro, constant, langCode).drawPage(document, font1, font2);
 		pageList2.add(pageInfo);
-		pageInfo = new KpRulingPage(desktopHoro).drawPage(document, poppinsRegularFont, krutiDevRegularFont);
-		pageList2.add(pageInfo);
-		pageInfo = new VrashfalPage(desktopHoro).drawPage(document, poppinsRegularFont, krutiDevRegularFont);
+		pageInfo = new VrashfalPage(desktopHoro, constant, langCode).drawPage(document, font1, font2);
 		pageList3.add(pageInfo);
-		pageInfo = new VarshfalTablePage(desktopHoro, birthDetailBean).drawPage(document, poppinsRegularFont,
-				krutiDevRegularFont);
+		pageInfo = new VarshfalTablePage(desktopHoro, birthDetailBean, constant, langCode).drawPage(document, font1,
+				font2);
 		pageList3.add(pageInfo);
 		IndexPage indexPage = new IndexPage();
 		document.getPages().insertBefore(

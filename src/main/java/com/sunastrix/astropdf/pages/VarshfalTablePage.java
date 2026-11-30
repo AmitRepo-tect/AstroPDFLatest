@@ -18,15 +18,24 @@ import com.sunastrix.astropdf.calculation.VarshfalCalculation;
 import com.sunastrix.astropdf.model.BasicPlanetDataModel;
 import com.sunastrix.astropdf.model.PageInfo;
 import com.sunastrix.astropdf.model.VarshfalPlanetData;
+import com.sunastrix.astropdf.util.Constant;
 
 public class VarshfalTablePage extends BasePage {
-	public VarshfalTablePage(DesktopHoroNew desktopHoro, BirthDetailBean birthDetailBean) {
+	public VarshfalTablePage(DesktopHoroNew desktopHoro, BirthDetailBean birthDetailBean, Constant constant,
+			String langCode) {
 		this.desktopHoro = desktopHoro;
 		this.birthDetailBean = birthDetailBean;
+		this.constant = constant;
+		if (!langCode.equals("0")) {
+			headingFontSize = 18f;
+			subHeadingFontSize = 12f;
+			tableHeadingFontSize = 13f;
+			tableContentFontSize = 12f;
+		}
 	}
 
 	public PageInfo drawPage(PDDocument document, PDType0Font poppinsRegularFont, PDType0Font krutiDevRegularFont) {
-		String pageHeading = "o\"kZQy xzg fLFkfr";
+		String pageHeading = constant.getVarshaphalPlanetaryPositions();
 		this.document = document;
 		this.poppinsRegularFont = poppinsRegularFont;
 		this.krutiDevRegularFont = krutiDevRegularFont;
@@ -39,7 +48,7 @@ public class VarshfalTablePage extends BasePage {
 			drawColorShape.initialize(pageHeight, pageWidth, document, cs);
 			drawPageBorder(document, pageDetail.getPage());
 			drawCornerImages();
-			drawHeader(pageWidth, pageHeight, krutiDevRegularFont, "o\"kZQy xzg fLFkfr");
+			drawHeader1(pageWidth, pageHeight, krutiDevRegularFont, pageHeading, headingFontSize);
 
 			// Draw Basic Details
 			float tableX = 39f;
@@ -55,7 +64,8 @@ public class VarshfalTablePage extends BasePage {
 			float headWidth = 170f;
 			float headHeight = 26f;
 			float headMargin = 13.2f;
-			drawBgWithHeader(bgX, bgY, bgWidth, bgHeight, headWidth, headHeight, headMargin, "xzg fLFkfr", 14);
+			drawBgWithHeader(bgX, bgY, bgWidth, bgHeight, headWidth, headHeight, headMargin,
+					constant.getPlanetPosition(), (int) subHeadingFontSize);
 			drawPlanetTable(tableX, tableY, tableWidth);
 
 			drawFooter(poppinsRegularFont, poppinsRegularFont, 15);
@@ -91,7 +101,7 @@ public class VarshfalTablePage extends BasePage {
 		for (int i = 0; i < rowCount; i++) {
 			ty = ty - rowHeight - .5f;
 			if (i % 2 == 0) {
-				rowColor = Color.WHITE;// new Color(252, 246, 235);
+				rowColor = Color.WHITE;
 			} else {
 				rowColor = new Color(251, 241, 225);
 			}
@@ -126,59 +136,35 @@ public class VarshfalTablePage extends BasePage {
 
 	void populatePlanetDetail(float x, float y, float width) throws IOException {
 		Calendar calendar = Calendar.getInstance();
-		ArrayList<VarshfalPlanetData> list = new VarshfalCalculation().getVarshfalPlanetsData(birthDetailBean,
+		ArrayList<VarshfalPlanetData> list = new VarshfalCalculation(constant).getVarshfalPlanetsData(birthDetailBean,
 				calendar.get(Calendar.YEAR), 1);
-		String[] heading = constantHindi.varshfalPlanetPosHeading;
+		String[] heading = constant.getVarshfalPlanetPosHeading();
 		float headerHeight = 26f;
 		float tx = x;
-		float starty = utility.getTextBaseline(krutiDevRegularFont, y, headerHeight, 14);
+		float starty = utility.getTextBaseline(krutiDevRegularFont, y, headerHeight, tableHeadingFontSize);
 		float rowHeight = 24f;
-		float boxWidth = 50;
 		float horizontalGap = width / 3;
 		for (int i = 0; i < heading.length; i++) {
-			drawColorShape.drawCenteredBoldText(tx, horizontalGap, starty, heading[i], 18, krutiDevRegularFont,
-					Color.WHITE);
+			drawColorShape.drawCenteredBoldText(tx, horizontalGap, starty, heading[i], (int) tableHeadingFontSize,
+					krutiDevRegularFont, Color.WHITE);
 			tx += horizontalGap;
 		}
 		starty = y - rowHeight - 1;
-		starty = utility.getTextBaseline(krutiDevRegularFont, starty, rowHeight, 14);
+		starty = utility.getTextBaseline(krutiDevRegularFont, starty, rowHeight, tableContentFontSize);
 		VarshfalPlanetData varshfalPlanetData;
 		for (int i = 0; i < list.size(); i++) {
 			varshfalPlanetData = list.get(i);
 			tx = x;
 
-			/*
-			 * drawColorShape.drawCenteredBoldText(varshfalPlanetData.getPlaName(), tx, tx +
-			 * horizontalGap, starty, krutiDevRegularFont, 16, planetColors[i]);
-			 */
-			drawColorShape.drawCenteredBoldText(tx, horizontalGap, starty, varshfalPlanetData.getPlaName(), 16,
-					krutiDevRegularFont, planetColors[i]);
-			/*
-			 * drawColorShape.drawText(tx + 15, starty, varshfalPlanetData.getPlaName(),
-			 * krutiDevRegularFont, 16, planetColors[i]);
-			 */
+			drawColorShape.drawCenteredBoldText(tx, horizontalGap, starty, varshfalPlanetData.getPlaName(),
+					(int) tableContentFontSize, krutiDevRegularFont, planetColors[i]);
+
 			tx += horizontalGap;
-			/*
-			 * drawColorShape.drawText(tx + 15, starty,
-			 * String.valueOf(varshfalPlanetData.getSign()), krutiDevRegularFont, 16,
-			 * planetColors[i]);
-			 */
-			/*
-			 * drawColorShape.drawCenteredBoldText(String.valueOf(varshfalPlanetData.getSign
-			 * ()), tx, tx + horizontalGap, starty, krutiDevRegularFont, 16,
-			 * planetColors[i]);
-			 */
+
 			drawColorShape.drawCenteredBoldText(tx, horizontalGap, starty, String.valueOf(varshfalPlanetData.getSign()),
-					16, krutiDevRegularFont, planetColors[i]);
+					(int) tableContentFontSize, krutiDevRegularFont, planetColors[i]);
 			tx += horizontalGap;
-			/*
-			 * drawColorShape.drawText(tx + 15, starty, varshfalPlanetData.getDegree(),
-			 * poppinsRegularFont, 12, planetColors[i]);
-			 */
-			/*
-			 * drawColorShape.drawCenteredBoldText(varshfalPlanetData.getDegree(), tx, tx +
-			 * horizontalGap, starty, poppinsRegularFont, 12, planetColors[i]);
-			 */
+
 			drawColorShape.drawCenteredBoldText(tx, horizontalGap, starty, varshfalPlanetData.getDegree(), 12,
 					poppinsRegularFont, planetColors[i]);
 
